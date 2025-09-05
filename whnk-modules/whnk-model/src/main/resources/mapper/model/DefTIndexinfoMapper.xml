@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.model.mapper.DefTIndexinfoMapper">
+    
+    <resultMap type="DefTIndexinfo" id="DefTIndexinfoResult">
+        <result property="id"    column="id"    />
+        <result property="indexCode"    column="index_code"    />
+        <result property="indexName"    column="index_name"    />
+        <result property="indexType"    column="index_type"    />
+        <result property="indexDim"    column="index_dim"    />
+        <result property="indexUnit"    column="index_unit"    />
+        <result property="valueList"    column="value_list"    />
+        <result property="calList"    column="cal_list"    />
+        <result property="dataSourceNotice"    column="data_source_notice"    />
+        <result property="dataTbnm"    column="data_tbnm"    />
+        <result property="status"    column="status"    />
+    </resultMap>
+
+    <sql id="selectDefTIndexinfoVo">
+        select id, index_code, index_name, index_type, index_dim, index_unit, value_list, cal_list, data_source_notice, data_tbnm, status from def_t_indexinfo
+    </sql>
+
+    <select id="selectDefTIndexinfoList" parameterType="DefTIndexinfo" resultMap="DefTIndexinfoResult">
+        <include refid="selectDefTIndexinfoVo"/>
+        <where>  
+            <if test="indexCode != null  and indexCode != ''"> and index_code = #{indexCode}</if>
+            <if test="indexName != null  and indexName != ''"> and index_name like concat('%', #{indexName}, '%')</if>
+            <if test="indexType != null  and indexType != ''"> and index_type = #{indexType}</if>
+            <if test="indexDim != null  and indexDim != ''"> and index_dim = #{indexDim}</if>
+            <if test="indexUnit != null  and indexUnit != ''"> and index_unit = #{indexUnit}</if>
+            <if test="valueList != null  and valueList != ''"> and value_list = #{valueList}</if>
+            <if test="calList != null  and calList != ''"> and cal_list = #{calList}</if>
+            <if test="dataSourceNotice != null  and dataSourceNotice != ''"> and data_source_notice = #{dataSourceNotice}</if>
+            <if test="dataTbnm != null  and dataTbnm != ''"> and data_tbnm = #{dataTbnm}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectDefTIndexinfoById" parameterType="Long" resultMap="DefTIndexinfoResult">
+        <include refid="selectDefTIndexinfoVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertDefTIndexinfo" parameterType="DefTIndexinfo" useGeneratedKeys="true" keyProperty="id">
+        insert into def_t_indexinfo
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="indexCode != null and indexCode != ''">index_code,</if>
+            <if test="indexName != null and indexName != ''">index_name,</if>
+            <if test="indexType != null and indexType != ''">index_type,</if>
+            <if test="indexDim != null and indexDim != ''">index_dim,</if>
+            <if test="indexUnit != null and indexUnit != ''">index_unit,</if>
+            <if test="valueList != null and valueList != ''">value_list,</if>
+            <if test="calList != null and calList != ''">cal_list,</if>
+            <if test="dataSourceNotice != null and dataSourceNotice != ''">data_source_notice,</if>
+            <if test="dataTbnm != null and dataTbnm != ''">data_tbnm,</if>
+            <if test="status != null and status != ''">status,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="indexCode != null and indexCode != ''">#{indexCode},</if>
+            <if test="indexName != null and indexName != ''">#{indexName},</if>
+            <if test="indexType != null and indexType != ''">#{indexType},</if>
+            <if test="indexDim != null and indexDim != ''">#{indexDim},</if>
+            <if test="indexUnit != null and indexUnit != ''">#{indexUnit},</if>
+            <if test="valueList != null and valueList != ''">#{valueList},</if>
+            <if test="calList != null and calList != ''">#{calList},</if>
+            <if test="dataSourceNotice != null and dataSourceNotice != ''">#{dataSourceNotice},</if>
+            <if test="dataTbnm != null and dataTbnm != ''">#{dataTbnm},</if>
+            <if test="status != null and status != ''">#{status},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDefTIndexinfo" parameterType="DefTIndexinfo">
+        update def_t_indexinfo
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="indexCode != null and indexCode != ''">index_code = #{indexCode},</if>
+            <if test="indexName != null and indexName != ''">index_name = #{indexName},</if>
+            <if test="indexType != null and indexType != ''">index_type = #{indexType},</if>
+            <if test="indexDim != null and indexDim != ''">index_dim = #{indexDim},</if>
+            <if test="indexUnit != null and indexUnit != ''">index_unit = #{indexUnit},</if>
+            <if test="valueList != null and valueList != ''">value_list = #{valueList},</if>
+            <if test="calList != null and calList != ''">cal_list = #{calList},</if>
+            <if test="dataSourceNotice != null and dataSourceNotice != ''">data_source_notice = #{dataSourceNotice},</if>
+            <if test="dataTbnm != null and dataTbnm != ''">data_tbnm = #{dataTbnm},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDefTIndexinfoById" parameterType="Long">
+        delete from def_t_indexinfo where id = #{id}
+    </delete>
+
+    <delete id="deleteDefTIndexinfoByIds" parameterType="String">
+        delete from def_t_indexinfo where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.attendance.mapper.MonthEmpStatisMapper">
+
+    <resultMap type="MonthEmpStatis" id="MonthEmpStatisResult">
+        <result property="empStatisId"    column="emp_statis_id"    />
+        <result property="empId"    column="emp_id"    />
+        <result property="empNm"    column="emp_nm"    />
+        <result property="proNum"    column="pro_num"    />
+        <result property="proName"    column="pro_name"    />
+        <result property="month"    column="month"    />
+        <result property="bankLevelNum"    column="bank_level_num"    />
+        <result property="bankLevelName"    column="bank_level_name"    />
+        <result property="proPrice"    column="pro_price"    />
+        <result property="attendanceDay"    column="attendance_day"    />
+        <result property="incomeForecast"    column="income_forecast"    />
+        <result property="basicWage"    column="basic_wage"    />
+        <result property="insuranceFund"    column="insurance_fund"    />
+        <result property="publicCost"    column="public_cost"    />
+        <result property="subPerformance"    column="sub_performance"    />
+        <result property="humenCostForecast"    column="humen_cost_forecast"    />
+        <result property="grossProfit"    column="gross_profit"    />
+        <result property="grossProfitMargin"    column="gross_profit_margin"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <resultMap type="MonthEmpStatisListVo" id="MonthEmpStatisListVoResult">
+        <result property="empStatisId"    column="emp_statis_id"    />
+        <result property="empId"    column="emp_id"    />
+        <result property="empNm"    column="emp_nm"    />
+        <result property="proName"    column="pro_name"    />
+        <result property="month"    column="month"    />
+        <result property="bankLevelName"    column="bank_level_name"    />
+        <result property="proPrice"    column="pro_price"    />
+        <result property="attendanceDay"    column="attendance_day"    />
+        <result property="incomeForecast"    column="income_forecast"    />
+        <result property="basicWage"    column="basic_wage"    />
+        <result property="insuranceFund"    column="insurance_fund"    />
+        <result property="publicCost"    column="public_cost"    />
+        <result property="subPerformance"    column="sub_performance"    />
+        <result property="humenCostForecast"    column="humen_cost_forecast"    />
+        <result property="grossProfit"    column="gross_profit"    />
+        <result property="grossProfitMargin"    column="gross_profit_margin"    />
+    </resultMap>
+
+    <sql id="selectMonthEmpStatisVo">
+        select emp_statis_id, emp_id, emp_nm, pro_num, pro_name, month, bank_level_num, bank_level_name, pro_price, attendance_day, income_forecast, basic_wage, insurance_fund, public_cost, sub_performance, humen_cost_forecast, gross_profit, gross_profit_margin, create_by, create_time, update_by, update_time from month_emp_statis
+    </sql>
+
+    <select id="selectMonthEmpStatisList" parameterType="MonthEmpStatis" resultMap="MonthEmpStatisResult">
+    <include refid="selectMonthEmpStatisVo"/>
+    <where>
+        <if test="empId != null  and empId != ''"> and emp_id = #{empId}</if>
+        <if test="empNm != null  and empNm != ''"> and emp_nm = #{empNm}</if>
+        <if test="proNum != null  and proNum != ''"> and pro_num = #{proNum}</if>
+        <if test="proName != null  and proName != ''"> and pro_name like concat('%', #{proName}, '%')</if>
+        <if test="month != null  and month != ''"> and month = #{month}</if>
+        <if test="bankLevelNum != null  and bankLevelNum != ''"> and bank_level_num = #{bankLevelNum}</if>
+        <if test="bankLevelName != null  and bankLevelName != ''"> and bank_level_name like concat('%', #{bankLevelName}, '%')</if>
+        <if test="proPrice != null "> and pro_price = #{proPrice}</if>
+        <if test="attendanceDay != null "> and attendance_day = #{attendanceDay}</if>
+        <if test="incomeForecast != null "> and income_forecast = #{incomeForecast}</if>
+        <if test="basicWage != null "> and basic_wage = #{basicWage}</if>
+        <if test="insuranceFund != null "> and insurance_fund = #{insuranceFund}</if>
+        <if test="publicCost != null "> and public_cost = #{publicCost}</if>
+        <if test="subPerformance != null "> and sub_performance = #{subPerformance}</if>
+        <if test="humenCostForecast != null "> and humen_cost_forecast = #{humenCostForecast}</if>
+        <if test="grossProfit != null "> and gross_profit = #{grossProfit}</if>
+        <if test="grossProfitMargin != null "> and gross_profit_margin = #{grossProfitMargin}</if>
+    </where>
+</select>
+
+    <select id="selectMonthEmpStatisByEmpStatisId" parameterType="Integer" resultMap="MonthEmpStatisResult">
+        <include refid="selectMonthEmpStatisVo"/>
+        where emp_statis_id = #{empStatisId}
+    </select>
+
+    <insert id="insertMonthEmpStatis" parameterType="MonthEmpStatis" useGeneratedKeys="true" keyProperty="empStatisId">
+        insert into month_emp_statis
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="empId != null and empId != ''">emp_id,</if>
+            <if test="empNm != null and empNm != ''">emp_nm,</if>
+            <if test="proNum != null and proNum != ''">pro_num,</if>
+            <if test="proName != null and proName != ''">pro_name,</if>
+            <if test="month != null and month != ''">month,</if>
+            <if test="bankLevelNum != null">bank_level_num,</if>
+            <if test="bankLevelName != null">bank_level_name,</if>
+            <if test="proPrice != null">pro_price,</if>
+            <if test="attendanceDay != null">attendance_day,</if>
+            <if test="incomeForecast != null">income_forecast,</if>
+            <if test="basicWage != null">basic_wage,</if>
+            <if test="insuranceFund != null">insurance_fund,</if>
+            <if test="publicCost != null">public_cost,</if>
+            <if test="subPerformance != null">sub_performance,</if>
+            <if test="humenCostForecast != null">humen_cost_forecast,</if>
+            <if test="grossProfit != null">gross_profit,</if>
+            <if test="grossProfitMargin != null">gross_profit_margin,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="empId != null and empId != ''">#{empId},</if>
+            <if test="empNm != null and empNm != ''">#{empNm},</if>
+            <if test="proNum != null and proNum != ''">#{proNum},</if>
+            <if test="proName != null and proName != ''">#{proName},</if>
+            <if test="month != null and month != ''">#{month},</if>
+            <if test="bankLevelNum != null">#{bankLevelNum},</if>
+            <if test="bankLevelName != null">#{bankLevelName},</if>
+            <if test="proPrice != null">#{proPrice},</if>
+            <if test="attendanceDay != null">#{attendanceDay},</if>
+            <if test="incomeForecast != null">#{incomeForecast},</if>
+            <if test="basicWage != null">#{basicWage},</if>
+            <if test="insuranceFund != null">#{insuranceFund},</if>
+            <if test="publicCost != null">#{publicCost},</if>
+            <if test="subPerformance != null">#{subPerformance},</if>
+            <if test="humenCostForecast != null">#{humenCostForecast},</if>
+            <if test="grossProfit != null">#{grossProfit},</if>
+            <if test="grossProfitMargin != null">#{grossProfitMargin},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMonthEmpStatis" parameterType="MonthEmpStatis">
+        update month_emp_statis
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="empId != null and empId != ''">emp_id = #{empId},</if>
+            <if test="empNm != null and empNm != ''">emp_nm = #{empNm},</if>
+            <if test="proNum != null and proNum != ''">pro_num = #{proNum},</if>
+            <if test="proName != null and proName != ''">pro_name = #{proName},</if>
+            <if test="month != null and month != ''">month = #{month},</if>
+            <if test="bankLevelNum != null">bank_level_num = #{bankLevelNum},</if>
+            <if test="bankLevelName != null">bank_level_name = #{bankLevelName},</if>
+            <if test="proPrice != null">pro_price = #{proPrice},</if>
+            <if test="attendanceDay != null">attendance_day = #{attendanceDay},</if>
+            <if test="incomeForecast != null">income_forecast = #{incomeForecast},</if>
+            <if test="basicWage != null">basic_wage = #{basicWage},</if>
+            <if test="insuranceFund != null">insurance_fund = #{insuranceFund},</if>
+            <if test="publicCost != null">public_cost = #{publicCost},</if>
+            <if test="subPerformance != null">sub_performance = #{subPerformance},</if>
+            <if test="humenCostForecast != null">humen_cost_forecast = #{humenCostForecast},</if>
+            <if test="grossProfit != null">gross_profit = #{grossProfit},</if>
+            <if test="grossProfitMargin != null">gross_profit_margin = #{grossProfitMargin},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where emp_statis_id = #{empStatisId}
+    </update>
+
+    <delete id="deleteMonthEmpStatisByEmpStatisId" parameterType="Integer">
+        delete from month_emp_statis where emp_statis_id = #{empStatisId}
+    </delete>
+
+    <delete id="deleteMonthEmpStatisByEmpStatisIds" parameterType="String">
+        delete from month_emp_statis where emp_statis_id in
+        <foreach item="empStatisId" collection="array" open="(" separator="," close=")">
+            #{empStatisId}
+        </foreach>
+    </delete>
+
+    <select id="queryMonthEmpStatis" parameterType="MonthEmpStatisQueryVo" resultMap="MonthEmpStatisListVoResult">
+        <include refid="selectMonthEmpStatisVo"/>
+        <where>
+            <if test="empId != null  and empId != ''"> and emp_id = #{empId}</if>
+            <if test="empNm != null  and empNm != ''"> and emp_nm = #{empNm}</if>
+            <if test="proNum != null  and proNum != ''"> and pro_num = #{proNum}</if>
+            <if test="startMonth != null and startMonth != ''"><!-- 开始时间检索 -->
+                AND month &gt;= #{startMonth}
+            </if>
+            <if test="endMonth != null and endMonth != ''"><!-- 结束时间检索 -->
+                AND month &lt;= #{endMonth}
+            </if>
+        </where>
+    </select>
+
+    <delete id="deletePmSignInfoByTime" parameterType="MonthEmpStatisBatchQueryVo">
+        delete from month_emp_statis
+        <where>
+            <if test="startMonth != null and startMonth != ''"><!-- 开始时间检索 -->
+                AND month &gt;= #{startMonth}
+            </if>
+            <if test="endMonth != null and endMonth != ''"><!-- 结束时间检索 -->
+                AND month &lt;= #{endMonth}
+            </if>
+        </where>
+    </delete>
+
+    <insert id="insertMonthEmpStatisBatch" parameterType="java.util.List">
+        insert into month_emp_statis(emp_id,emp_nm,pro_num,pro_name,month,bank_level_num,bank_level_name,
+        pro_price,attendance_day,income_forecast,basic_wage,insurance_fund,public_cost,sub_performance,
+        humen_cost_forecast,gross_profit,gross_profit_margin,create_by,create_time,update_by,update_time) values
+        <foreach collection="list" separator="," item="item">
+            (#{item.empId},#{item.empNm},#{item.proNum},#{item.proName},#{item.month},#{item.bankLevelNum},#{item.bankLevelName},
+            #{item.proPrice},#{item.attendanceDay},#{item.incomeForecast},#{item.basicWage},#{item.insuranceFund},
+            #{item.publicCost},#{item.subPerformance},#{item.humenCostForecast},#{item.grossProfit},#{item.grossProfitMargin},
+            #{item.createBy},#{item.createTime},#{item.updateBy},#{item.updateTime})
+        </foreach>
+    </insert>
+</mapper>

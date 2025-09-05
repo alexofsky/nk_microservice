@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.model.mapper.FlwTQueryLogMapper">
+    
+    <resultMap type="FlwTQueryLog" id="FlwTQueryLogResult">
+        <result property="id"    column="id"    />
+        <result property="custId"    column="CUST_ID"    />
+        <result property="modelId"    column="MODEL_ID"    />
+        <result property="executeStartTime"    column="EXECUTE_START_TIME"    />
+        <result property="executeEndTime"    column="EXECUTE_END_TIME"    />
+        <result property="currentStageDesc"    column="current_stage_desc"    />
+    </resultMap>
+
+    <sql id="selectFlwTQueryLogVo">
+        select id, CUST_ID, MODEL_ID, EXECUTE_START_TIME, EXECUTE_END_TIME, current_stage_desc from flw_t_query_log
+    </sql>
+
+    <select id="selectFlwTQueryLogList" parameterType="FlwTQueryLog" resultMap="FlwTQueryLogResult">
+        <include refid="selectFlwTQueryLogVo"/>
+        <where>  
+            <if test="custId != null  and custId != ''"> and CUST_ID = #{custId}</if>
+            <if test="modelId != null  and modelId != ''"> and MODEL_ID = #{modelId}</if>
+            <if test="executeStartTime != null "> and EXECUTE_START_TIME = #{executeStartTime}</if>
+            <if test="executeEndTime != null "> and EXECUTE_END_TIME = #{executeEndTime}</if>
+            <if test="currentStageDesc != null  and currentStageDesc != ''"> and current_stage_desc = #{currentStageDesc}</if>
+        </where>
+    </select>
+    
+    <select id="selectFlwTQueryLogById" parameterType="Long" resultMap="FlwTQueryLogResult">
+        <include refid="selectFlwTQueryLogVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertFlwTQueryLog" parameterType="FlwTQueryLog" useGeneratedKeys="true" keyProperty="id">
+        insert into flw_t_query_log
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="custId != null">CUST_ID,</if>
+            <if test="modelId != null and modelId != ''">MODEL_ID,</if>
+            <if test="executeStartTime != null">EXECUTE_START_TIME,</if>
+            <if test="executeEndTime != null">EXECUTE_END_TIME,</if>
+            <if test="currentStageDesc != null and currentStageDesc != ''">current_stage_desc,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="custId != null">#{custId},</if>
+            <if test="modelId != null and modelId != ''">#{modelId},</if>
+            <if test="executeStartTime != null">#{executeStartTime},</if>
+            <if test="executeEndTime != null">#{executeEndTime},</if>
+            <if test="currentStageDesc != null and currentStageDesc != ''">#{currentStageDesc},</if>
+         </trim>
+    </insert>
+
+    <update id="updateFlwTQueryLog" parameterType="FlwTQueryLog">
+        update flw_t_query_log
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="custId != null">CUST_ID = #{custId},</if>
+            <if test="modelId != null and modelId != ''">MODEL_ID = #{modelId},</if>
+            <if test="executeStartTime != null">EXECUTE_START_TIME = #{executeStartTime},</if>
+            <if test="executeEndTime != null">EXECUTE_END_TIME = #{executeEndTime},</if>
+            <if test="currentStageDesc != null and currentStageDesc != ''">current_stage_desc = #{currentStageDesc},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteFlwTQueryLogById" parameterType="Long">
+        delete from flw_t_query_log where id = #{id}
+    </delete>
+
+    <delete id="deleteFlwTQueryLogByIds" parameterType="String">
+        delete from flw_t_query_log where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

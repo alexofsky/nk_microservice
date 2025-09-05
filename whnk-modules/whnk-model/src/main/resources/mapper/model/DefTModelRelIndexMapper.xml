@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.model.mapper.DefTModelRelIndexMapper">
+    
+    <resultMap type="DefTModelRelIndex" id="DefTModelRelIndexResult">
+        <result property="id"    column="id"    />
+        <result property="modelId"    column="model_id"    />
+        <result property="indexId"    column="index_id"    />
+        <result property="status"    column="status"    />
+    </resultMap>
+
+    <sql id="selectDefTModelRelIndexVo">
+        select id, model_id, index_id, status from def_t_model_rel_index
+    </sql>
+
+    <select id="selectDefTModelRelIndexList" parameterType="DefTModelRelIndex" resultMap="DefTModelRelIndexResult">
+        <include refid="selectDefTModelRelIndexVo"/>
+        <where>  
+            <if test="modelId != null  and modelId != ''"> and model_id = #{modelId}</if>
+            <if test="indexId != null  and indexId != ''"> and index_id = #{indexId}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectDefTModelRelIndexById" parameterType="Long" resultMap="DefTModelRelIndexResult">
+        <include refid="selectDefTModelRelIndexVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertDefTModelRelIndex" parameterType="DefTModelRelIndex" useGeneratedKeys="true" keyProperty="id">
+        insert into def_t_model_rel_index
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="modelId != null">model_id,</if>
+            <if test="indexId != null">index_id,</if>
+            <if test="status != null">status,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="modelId != null">#{modelId},</if>
+            <if test="indexId != null">#{indexId},</if>
+            <if test="status != null">#{status},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDefTModelRelIndex" parameterType="DefTModelRelIndex">
+        update def_t_model_rel_index
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="modelId != null">model_id = #{modelId},</if>
+            <if test="indexId != null">index_id = #{indexId},</if>
+            <if test="status != null">status = #{status},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDefTModelRelIndexById" parameterType="Long">
+        delete from def_t_model_rel_index where id = #{id}
+    </delete>
+
+    <delete id="deleteDefTModelRelIndexByIds" parameterType="String">
+        delete from def_t_model_rel_index where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

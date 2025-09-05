@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.model.mapper.DefTTaskOpLogMapper">
+    
+    <resultMap type="DefTTaskOpLog" id="DefTTaskOpLogResult">
+        <result property="id"    column="id"    />
+        <result property="workflowCode"    column="workflow_code"    />
+        <result property="pcsExmpId"    column="pcs_exmp_id"    />
+        <result property="taskType"    column="task_type"    />
+        <result property="taskName"    column="task_name"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="taskStatus"    column="task_status"    />
+        <result property="assignBrcode"    column="assign_brcode"    />
+        <result property="oprNo"    column="opr_no"    />
+        <result property="endTime"    column="end_time"    />
+    </resultMap>
+
+    <sql id="selectDefTTaskOpLogVo">
+        select id, workflow_code, pcs_exmp_id, task_type, task_name, start_time, task_status, assign_brcode, opr_no, end_time from def_t_task_op_log
+    </sql>
+
+    <select id="selectDefTTaskOpLogList" parameterType="DefTTaskOpLog" resultMap="DefTTaskOpLogResult">
+        <include refid="selectDefTTaskOpLogVo"/>
+        <where>  
+            <if test="workflowCode != null  and workflowCode != ''"> and workflow_code = #{workflowCode}</if>
+            <if test="pcsExmpId != null  and pcsExmpId != ''"> and pcs_exmp_id = #{pcsExmpId}</if>
+            <if test="taskType != null  and taskType != ''"> and task_type = #{taskType}</if>
+            <if test="taskName != null  and taskName != ''"> and task_name like concat('%', #{taskName}, '%')</if>
+            <if test="startTime != null "> and start_time = #{startTime}</if>
+            <if test="taskStatus != null  and taskStatus != ''"> and task_status = #{taskStatus}</if>
+            <if test="assignBrcode != null  and assignBrcode != ''"> and assign_brcode = #{assignBrcode}</if>
+            <if test="oprNo != null  and oprNo != ''"> and opr_no = #{oprNo}</if>
+            <if test="endTime != null "> and end_time = #{endTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectDefTTaskOpLogById" parameterType="Long" resultMap="DefTTaskOpLogResult">
+        <include refid="selectDefTTaskOpLogVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectDefTTaskOpLogByPcsExmpId" parameterType="String" resultMap="DefTTaskOpLogResult">
+        <include refid="selectDefTTaskOpLogVo"/>
+        where pcs_exmp_id = #{pcsExmpId}
+    </select>
+        
+    <insert id="insertDefTTaskOpLog" parameterType="DefTTaskOpLog" useGeneratedKeys="true" keyProperty="id">
+        insert into def_t_task_op_log
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="workflowCode != null and workflowCode != ''">workflow_code,</if>
+            <if test="pcsExmpId != null and pcsExmpId != ''">pcs_exmp_id,</if>
+            <if test="taskType != null">task_type,</if>
+            <if test="taskName != null">task_name,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="taskStatus != null">task_status,</if>
+            <if test="assignBrcode != null">assign_brcode,</if>
+            <if test="oprNo != null">opr_no,</if>
+            <if test="endTime != null">end_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="workflowCode != null and workflowCode != ''">#{workflowCode},</if>
+            <if test="pcsExmpId != null and pcsExmpId != ''">#{pcsExmpId},</if>
+            <if test="taskType != null">#{taskType},</if>
+            <if test="taskName != null">#{taskName},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="taskStatus != null">#{taskStatus},</if>
+            <if test="assignBrcode != null">#{assignBrcode},</if>
+            <if test="oprNo != null">#{oprNo},</if>
+            <if test="endTime != null">#{endTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDefTTaskOpLog" parameterType="DefTTaskOpLog">
+        update def_t_task_op_log
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="workflowCode != null and workflowCode != ''">workflow_code = #{workflowCode},</if>
+            <if test="pcsExmpId != null and pcsExmpId != ''">pcs_exmp_id = #{pcsExmpId},</if>
+            <if test="taskType != null">task_type = #{taskType},</if>
+            <if test="taskName != null">task_name = #{taskName},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="taskStatus != null">task_status = #{taskStatus},</if>
+            <if test="assignBrcode != null">assign_brcode = #{assignBrcode},</if>
+            <if test="oprNo != null">opr_no = #{oprNo},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateDefTTaskOpLogByPcsExmpId" parameterType="DefTTaskOpLog">
+        update def_t_task_op_log
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="workflowCode != null and workflowCode != ''">workflow_code = #{workflowCode},</if>
+            <if test="pcsExmpId != null and pcsExmpId != ''">pcs_exmp_id = #{pcsExmpId},</if>
+            <if test="taskType != null">task_type = #{taskType},</if>
+            <if test="taskName != null">task_name = #{taskName},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="taskStatus != null">task_status = #{taskStatus},</if>
+            <if test="assignBrcode != null">assign_brcode = #{assignBrcode},</if>
+            <if test="oprNo != null">opr_no = #{oprNo},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+        </trim>
+        where pcs_exmp_id = #{pcsExmpId}
+    </update>
+
+    <delete id="deleteDefTTaskOpLogById" parameterType="Long">
+        delete from def_t_task_op_log where id = #{id}
+    </delete>
+
+    <delete id="deleteDefTTaskOpLogByIds" parameterType="String">
+        delete from def_t_task_op_log where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

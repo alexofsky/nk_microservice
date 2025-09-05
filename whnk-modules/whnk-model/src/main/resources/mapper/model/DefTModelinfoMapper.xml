@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.model.mapper.DefTModelinfoMapper">
+    
+    <resultMap type="DefTModelinfo" id="DefTModelinfoResult">
+        <result property="id"    column="ID"    />
+        <result property="custId"    column="CUST_ID"    />
+        <result property="modelId"    column="MODEL_ID"    />
+        <result property="modelName"    column="MODEL_NAME"    />
+        <result property="modelNotice"    column="MODEL_NOTICE"    />
+        <result property="appType"    column="APP_TYPE"    />
+        <result property="busiType"    column="BUSI_TYPE"    />
+        <result property="modelLevel"    column="MODEL_LEVEL"    />
+        <result property="ruleInfo"    column="RULE_INFO"    />
+        <result property="runPeriod"    column="RUN_PERIOD"    />
+        <result property="appScope"    column="APP_SCOPE"    />
+        <result property="modelScript"    column="MODEL_SCRIPT"    />
+        <result property="status"    column="STATUS"    />
+    </resultMap>
+
+    <sql id="selectDefTModelinfoVo">
+        select ID, CUST_ID, MODEL_ID, MODEL_NAME, MODEL_NOTICE, APP_TYPE, BUSI_TYPE, MODEL_LEVEL, RULE_INFO, RUN_PERIOD, APP_SCOPE, MODEL_SCRIPT, STATUS from def_t_modelinfo
+    </sql>
+
+    <select id="selectDefTModelinfoList" parameterType="DefTModelinfo" resultMap="DefTModelinfoResult">
+        <include refid="selectDefTModelinfoVo"/>
+        <where>  
+            <if test="custId != null  and custId != ''"> and CUST_ID = #{custId}</if>
+            <if test="modelId != null  and modelId != ''"> and MODEL_ID = #{modelId}</if>
+            <if test="modelName != null  and modelName != ''"> and MODEL_NAME like concat('%', #{modelName}, '%')</if>
+            <if test="modelNotice != null  and modelNotice != ''"> and MODEL_NOTICE = #{modelNotice}</if>
+            <if test="appType != null  and appType != ''"> and APP_TYPE = #{appType}</if>
+            <if test="busiType != null  and busiType != ''"> and BUSI_TYPE = #{busiType}</if>
+            <if test="modelLevel != null  and modelLevel != ''"> and MODEL_LEVEL = #{modelLevel}</if>
+            <if test="ruleInfo != null  and ruleInfo != ''"> and RULE_INFO = #{ruleInfo}</if>
+            <if test="runPeriod != null  and runPeriod != ''"> and RUN_PERIOD = #{runPeriod}</if>
+            <if test="appScope != null  and appScope != ''"> and APP_SCOPE = #{appScope}</if>
+            <if test="modelScript != null  and modelScript != ''"> and MODEL_SCRIPT = #{modelScript}</if>
+            <if test="status != null  and status != ''"> and STATUS = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectDefTModelinfoById" parameterType="Long" resultMap="DefTModelinfoResult">
+        <include refid="selectDefTModelinfoVo"/>
+        where ID = #{id}
+    </select>
+        
+    <insert id="insertDefTModelinfo" parameterType="DefTModelinfo" useGeneratedKeys="true" keyProperty="id">
+        insert into def_t_modelinfo
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="custId != null and custId != ''">CUST_ID,</if>
+            <if test="modelId != null">MODEL_ID,</if>
+            <if test="modelName != null">MODEL_NAME,</if>
+            <if test="modelNotice != null">MODEL_NOTICE,</if>
+            <if test="appType != null">APP_TYPE,</if>
+            <if test="busiType != null">BUSI_TYPE,</if>
+            <if test="modelLevel != null">MODEL_LEVEL,</if>
+            <if test="ruleInfo != null">RULE_INFO,</if>
+            <if test="runPeriod != null">RUN_PERIOD,</if>
+            <if test="appScope != null">APP_SCOPE,</if>
+            <if test="modelScript != null">MODEL_SCRIPT,</if>
+            <if test="status != null">STATUS,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="custId != null and custId != ''">#{custId},</if>
+            <if test="modelId != null">#{modelId},</if>
+            <if test="modelName != null">#{modelName},</if>
+            <if test="modelNotice != null">#{modelNotice},</if>
+            <if test="appType != null">#{appType},</if>
+            <if test="busiType != null">#{busiType},</if>
+            <if test="modelLevel != null">#{modelLevel},</if>
+            <if test="ruleInfo != null">#{ruleInfo},</if>
+            <if test="runPeriod != null">#{runPeriod},</if>
+            <if test="appScope != null">#{appScope},</if>
+            <if test="modelScript != null">#{modelScript},</if>
+            <if test="status != null">#{status},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDefTModelinfo" parameterType="DefTModelinfo">
+        update def_t_modelinfo
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="custId != null and custId != ''">CUST_ID = #{custId},</if>
+            <if test="modelId != null">MODEL_ID = #{modelId},</if>
+            <if test="modelName != null">MODEL_NAME = #{modelName},</if>
+            <if test="modelNotice != null">MODEL_NOTICE = #{modelNotice},</if>
+            <if test="appType != null">APP_TYPE = #{appType},</if>
+            <if test="busiType != null">BUSI_TYPE = #{busiType},</if>
+            <if test="modelLevel != null">MODEL_LEVEL = #{modelLevel},</if>
+            <if test="ruleInfo != null">RULE_INFO = #{ruleInfo},</if>
+            <if test="runPeriod != null">RUN_PERIOD = #{runPeriod},</if>
+            <if test="appScope != null">APP_SCOPE = #{appScope},</if>
+            <if test="modelScript != null">MODEL_SCRIPT = #{modelScript},</if>
+            <if test="status != null">STATUS = #{status},</if>
+        </trim>
+        where ID = #{id}
+    </update>
+
+    <delete id="deleteDefTModelinfoById" parameterType="Long">
+        delete from def_t_modelinfo where ID = #{id}
+    </delete>
+
+    <delete id="deleteDefTModelinfoByIds" parameterType="String">
+        delete from def_t_modelinfo where ID in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

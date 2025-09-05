@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:tns="http://www.activiti.org/test" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" expressionLanguage="http://www.w3.org/1999/XPath" id="m1638413869561" name="" targetNamespace="http://www.activiti.org/test" typeLanguage="http://www.w3.org/2001/XMLSchema">
+  <process id="P_C_W_01" isClosed="false" isExecutable="true" name="姹囧厬姹囧嚭涓氬姟娴佺▼" processType="None">
+    <userTask activiti:exclusive="true" id="P_C_01_BUSI_ACCE" name="业务受理"/>
+    <userTask activiti:exclusive="true" id="P_C_01_INPU_SCAN" name="录入扫描"/>
+    <sequenceFlow id="_7" sourceRef="P_C_01_BUSI_ACCE" targetRef="P_C_01_INPU_SCAN"/>
+    <userTask activiti:exclusive="true" id="P_C_01_LEAD_AUTH" name="主管授权"/>
+    <sequenceFlow id="_9" sourceRef="P_C_01_INPU_SCAN" targetRef="P_C_01_LEAD_AUTH"/>
+    <userTask activiti:exclusive="true" id="P_C_01_OCR_VTYPE" name="自动版面识别"/>
+    <sequenceFlow id="_11" sourceRef="P_C_01_LEAD_AUTH" targetRef="P_C_01_OCR_VTYPE"/>
+    <userTask activiti:exclusive="true" id="P_C_01_MANU_VTYPE" name="人工版面识别"/>
+    <sequenceFlow id="_13" sourceRef="P_C_01_OCR_VTYPE" targetRef="P_C_01_MANU_VTYPE"/>
+    <userTask activiti:exclusive="true" id="P_C_01_MANU_CUT" name="人工影像拆分"/>
+    <userTask activiti:exclusive="true" id="P_C_01_ONE_INPUT" name="一次录入"/>
+    <userTask activiti:exclusive="true" id="P_C_01_TWO_INPUT" name="二次录入"/>
+    <sequenceFlow id="_21" sourceRef="P_C_01_MANU_CUT" targetRef="P_C_01_ONE_INPUT"/>
+    <sequenceFlow id="_22" sourceRef="P_C_01_ONE_INPUT" targetRef="P_C_01_TWO_INPUT"/>
+    <userTask activiti:exclusive="true" id="P_C_01_INPUT_OK" name="录入仲裁"/>
+    <sequenceFlow id="_24" sourceRef="P_C_01_TWO_INPUT" targetRef="P_C_01_INPUT_OK"/>
+    <userTask activiti:exclusive="true" id="P_C_01_MANU_SEAL" name="人工验印"/>
+    <userTask activiti:exclusive="true" id="P_C_01_LAST_AUTH" name="主管授权"/>
+    <userTask activiti:exclusive="true" id="P_C_01_AUTO_ACCT" name="提交记账"/>
+    <userTask activiti:exclusive="true" id="P_C_01_QUERY_STAUS" name="状态查询"/>
+    <userTask activiti:exclusive="true" id="P_C_01_PRINT_BILL" name="回单打印"/>
+    <sequenceFlow id="_34" sourceRef="P_C_01_QUERY_STAUS" targetRef="P_C_01_PRINT_BILL"/>
+    <sequenceFlow id="_35" sourceRef="P_C_01_LAST_AUTH" targetRef="P_C_01_AUTO_ACCT"/>
+    <sequenceFlow id="_36" sourceRef="P_C_01_AUTO_ACCT" targetRef="P_C_01_QUERY_STAUS"/>
+    <userTask activiti:exclusive="true" id="P_C_01_AUTO_CUT" name="自动影像拆分"/>
+    <userTask activiti:exclusive="true" id="P_C_01_DATA_CHECK" name="数据检核"/>
+    <userTask activiti:exclusive="true" id="P_C_01_AUTO_SEAL" name="自动验印"/>
+    <sequenceFlow id="_40" sourceRef="P_C_01_OCR_VTYPE" targetRef="P_C_01_AUTO_CUT"/>
+    <sequenceFlow id="_41" sourceRef="P_C_01_MANU_VTYPE" targetRef="P_C_01_AUTO_CUT"/>
+    <sequenceFlow id="_42" sourceRef="P_C_01_AUTO_CUT" targetRef="P_C_01_ONE_INPUT"/>
+    <sequenceFlow id="_43" sourceRef="P_C_01_AUTO_CUT" targetRef="P_C_01_MANU_CUT"/>
+    <sequenceFlow id="_44" sourceRef="P_C_01_INPUT_OK" targetRef="P_C_01_DATA_CHECK"/>
+    <sequenceFlow id="_45" sourceRef="P_C_01_DATA_CHECK" targetRef="P_C_01_AUTO_SEAL"/>
+    <sequenceFlow id="_47" sourceRef="P_C_01_MANU_SEAL" targetRef="P_C_01_LAST_AUTH"/>
+    <sequenceFlow id="_49" sourceRef="P_C_01_AUTO_SEAL" targetRef="P_C_01_LAST_AUTH"/>
+    <sequenceFlow id="_2" sourceRef="P_C_01_AUTO_SEAL" targetRef="P_C_01_MANU_SEAL"/>
+    <startEvent id="start" name="开始"/>
+    <sequenceFlow id="_4" sourceRef="start" targetRef="P_C_01_BUSI_ACCE"/>
+    <endEvent id="end" name="结束"/>
+    <sequenceFlow id="_6" sourceRef="P_C_01_PRINT_BILL" targetRef="end"/>
+  </process>
+  <bpmndi:BPMNDiagram documentation="background=#3C3F41;count=1;horizontalcount=1;orientation=0;width=842.4;height=1195.2;imageableWidth=832.4;imageableHeight=1185.2;imageableX=5.0;imageableY=5.0" id="Diagram-_1" name="New Diagram">
+    <bpmndi:BPMNPlane bpmnElement="P_C_W_01">
+      <bpmndi:BPMNShape bpmnElement="P_C_01_BUSI_ACCE" id="Shape-P_C_01_BUSI_ACCE">
+        <omgdc:Bounds height="55.0" width="90.0" x="70.0" y="80.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="55.0" width="90.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="P_C_01_INPU_SCAN" id="Shape-P_C_01_INPU_SCAN">
+        <omgdc:Bounds height="55.0" width="90.0" x="70.0" y="160.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="55.0" width="90.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="P_C_01_LEAD_AUTH" id="Shape-P_C_01_LEAD_AUTH">
+        <omgdc:Bounds height="55.0" width="90.0" x="70.0" y="240.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="55.0" width="90.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="P_C_01_OCR_VTYPE" id="Shape-P_C_01_OCR_VTYPE">
+        <omgdc:Bounds height="55.0" width="105.0" x="205.0" y="25.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="55.0" width="105.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="P_C_01_MANU_VTYPE" id="Shape-P_C_01_MANU_VTYPE">
+        <omgdc:Bounds height="55.0" width="105.0" x="205.0" y="110.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="55.0" width="105.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="P_C_01_MANU_CUT" id="Shape-P_C_01_MANU_CUT">
+        <omgdc:Bounds height="55.0" width="100.0" x="205.0" y="185.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="55.0" width="100.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="P_C_01_ONE_INPUT" id="Shape-P_C_01_ONE_INPUT">
+        <omgdc:Bounds height="55.0" width="95.0" x="210.0" y="270.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="55.0" width="95.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="P_C_01_TWO_INPUT" id="Shape-P_C_01_TWO_INPUT">
+        <omgdc:Bounds height="55.0" width="95.0" x="210.0" y="345.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="55.0" width="95.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="P_C_01_INPUT_OK" id="Shape-P_C_01_INPUT_OK">
+        <omgdc:Bounds height="55.0" width="95.0" x="210.0" y="430.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="55.0" width="95.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="P_C_01_MANU_SEAL" id="Shape-P_C_01_MANU_SEAL">
+        <omgdc:Bounds height="55.0" width="95.0" x="180.0" y="495.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="55.0" width="95.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="P_C_01_LAST_AUTH" id="Shape-P_C_01_LAST_AUTH">
+        <omgdc:Bounds height="55.0" width="100.0" x="200.0" y="590.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="55.0" width="100.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="P_C_01_AUTO_ACCT" id="Shape-P_C_01_AUTO_ACCT">
+        <omgdc:Bounds height="55.0" width="100.0" x="355.0" y="590.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="55.0" width="100.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="P_C_01_QUERY_STAUS" id="Shape-P_C_01_QUERY_STAUS">
+        <omgdc:Bounds height="55.0" width="85.0" x="500.0" y="95.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="55.0" width="85.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="P_C_01_PRINT_BILL" id="Shape-P_C_01_PRINT_BILL">
+        <omgdc:Bounds height="55.0" width="85.0" x="500.0" y="190.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="55.0" width="85.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="P_C_01_AUTO_CUT" id="Shape-P_C_01_AUTO_CUT">
+        <omgdc:Bounds height="55.0" width="105.0" x="355.0" y="110.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="55.0" width="105.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="P_C_01_DATA_CHECK" id="Shape-P_C_01_DATA_CHECK">
+        <omgdc:Bounds height="55.0" width="105.0" x="355.0" y="390.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="55.0" width="105.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="P_C_01_AUTO_SEAL" id="Shape-P_C_01_AUTO_SEAL">
+        <omgdc:Bounds height="55.0" width="110.0" x="350.0" y="495.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="55.0" width="110.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="start" id="Shape-start">
+        <omgdc:Bounds height="32.0" width="32.0" x="100.0" y="15.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="32.0" width="32.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="end" id="Shape-end">
+        <omgdc:Bounds height="32.0" width="32.0" x="525.0" y="280.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="32.0" width="32.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="_13" id="BPMNEdge__13" sourceElement="P_C_01_OCR_VTYPE" targetElement="P_C_01_MANU_VTYPE">
+        <omgdi:waypoint x="257.5" y="80.0"/>
+        <omgdi:waypoint x="257.5" y="110.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_35" id="BPMNEdge__35" sourceElement="P_C_01_LAST_AUTH" targetElement="P_C_01_AUTO_ACCT">
+        <omgdi:waypoint x="300.0" y="617.5"/>
+        <omgdi:waypoint x="355.0" y="617.5"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_34" id="BPMNEdge__34" sourceElement="P_C_01_QUERY_STAUS" targetElement="P_C_01_PRINT_BILL">
+        <omgdi:waypoint x="542.5" y="150.0"/>
+        <omgdi:waypoint x="542.5" y="190.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_36" id="BPMNEdge__36" sourceElement="P_C_01_AUTO_ACCT" targetElement="P_C_01_QUERY_STAUS">
+        <omgdi:waypoint x="455.0" y="617.5"/>
+        <omgdi:waypoint x="500.0" y="122.5"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_40" id="BPMNEdge__40" sourceElement="P_C_01_OCR_VTYPE" targetElement="P_C_01_AUTO_CUT">
+        <omgdi:waypoint x="310.0" y="52.5"/>
+        <omgdi:waypoint x="420.0" y="105.0"/>
+        <omgdi:waypoint x="420.0" y="110.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_42" id="BPMNEdge__42" sourceElement="P_C_01_AUTO_CUT" targetElement="P_C_01_ONE_INPUT">
+        <omgdi:waypoint x="405.0" y="165.0"/>
+        <omgdi:waypoint x="405.0" y="210.0"/>
+        <omgdi:waypoint x="305.0" y="297.5"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_41" id="BPMNEdge__41" sourceElement="P_C_01_MANU_VTYPE" targetElement="P_C_01_AUTO_CUT">
+        <omgdi:waypoint x="310.0" y="137.5"/>
+        <omgdi:waypoint x="355.0" y="137.5"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_22" id="BPMNEdge__22" sourceElement="P_C_01_ONE_INPUT" targetElement="P_C_01_TWO_INPUT">
+        <omgdi:waypoint x="257.5" y="325.0"/>
+        <omgdi:waypoint x="257.5" y="345.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_44" id="BPMNEdge__44" sourceElement="P_C_01_INPUT_OK" targetElement="P_C_01_DATA_CHECK">
+        <omgdi:waypoint x="305.0" y="457.5"/>
+        <omgdi:waypoint x="355.0" y="417.5"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_21" id="BPMNEdge__21" sourceElement="P_C_01_MANU_CUT" targetElement="P_C_01_ONE_INPUT">
+        <omgdi:waypoint x="257.5" y="240.0"/>
+        <omgdi:waypoint x="257.5" y="270.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_43" id="BPMNEdge__43" sourceElement="P_C_01_AUTO_CUT" targetElement="P_C_01_MANU_CUT">
+        <omgdi:waypoint x="375.0" y="165.0"/>
+        <omgdi:waypoint x="375.0" y="210.0"/>
+        <omgdi:waypoint x="305.0" y="210.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_24" id="BPMNEdge__24" sourceElement="P_C_01_TWO_INPUT" targetElement="P_C_01_INPUT_OK">
+        <omgdi:waypoint x="257.5" y="400.0"/>
+        <omgdi:waypoint x="257.5" y="430.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_45" id="BPMNEdge__45" sourceElement="P_C_01_DATA_CHECK" targetElement="P_C_01_AUTO_SEAL">
+        <omgdi:waypoint x="407.5" y="445.0"/>
+        <omgdi:waypoint x="407.5" y="495.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_47" id="BPMNEdge__47" sourceElement="P_C_01_MANU_SEAL" targetElement="P_C_01_LAST_AUTH">
+        <omgdi:waypoint x="180.0" y="522.5"/>
+        <omgdi:waypoint x="160.0" y="445.0"/>
+        <omgdi:waypoint x="200.0" y="617.5"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_49" id="BPMNEdge__49" sourceElement="P_C_01_AUTO_SEAL" targetElement="P_C_01_LAST_AUTH">
+        <omgdi:waypoint x="350.0" y="545.0"/>
+        <omgdi:waypoint x="300.0" y="545.0"/>
+        <omgdi:waypoint x="300.0" y="590.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_2" id="BPMNEdge__2" sourceElement="P_C_01_AUTO_SEAL" targetElement="P_C_01_MANU_SEAL">
+        <omgdi:waypoint x="350.0" y="522.5"/>
+        <omgdi:waypoint x="275.0" y="522.5"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_4" id="BPMNEdge__4" sourceElement="start" targetElement="P_C_01_BUSI_ACCE">
+        <omgdi:waypoint x="116.0" y="47.0"/>
+        <omgdi:waypoint x="116.0" y="80.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_6" id="BPMNEdge__6" sourceElement="P_C_01_PRINT_BILL" targetElement="end">
+        <omgdi:waypoint x="541.0" y="245.0"/>
+        <omgdi:waypoint x="541.0" y="280.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_7" id="BPMNEdge__7" sourceElement="P_C_01_BUSI_ACCE" targetElement="P_C_01_INPU_SCAN">
+        <omgdi:waypoint x="115.0" y="135.0"/>
+        <omgdi:waypoint x="115.0" y="160.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_9" id="BPMNEdge__9" sourceElement="P_C_01_INPU_SCAN" targetElement="P_C_01_LEAD_AUTH">
+        <omgdi:waypoint x="115.0" y="215.0"/>
+        <omgdi:waypoint x="115.0" y="240.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_11" id="BPMNEdge__11" sourceElement="P_C_01_LEAD_AUTH" targetElement="P_C_01_OCR_VTYPE">
+        <omgdi:waypoint x="160.0" y="267.5"/>
+        <omgdi:waypoint x="205.0" y="52.5"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="0.0" width="0.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

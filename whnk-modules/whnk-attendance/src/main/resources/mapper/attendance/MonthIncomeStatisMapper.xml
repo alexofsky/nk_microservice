@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.attendance.mapper.MonthIncomeStatisMapper">
+    
+    <resultMap type="MonthIncomeStatis" id="MonthIncomeStatisResult">
+        <result property="incomeId"    column="income_id"    />
+        <result property="areaId"    column="area_id"    />
+        <result property="areaName"    column="area_name"    />
+        <result property="proClaNum"    column="pro_cla_num"    />
+        <result property="proClaName"    column="pro_cla_name"    />
+        <result property="month"    column="month"    />
+        <result property="averageHumen"    column="average_humen"    />
+        <result property="referenceMonth"    column="reference_month"    />
+        <result property="averagePrice"    column="average_price"    />
+        <result property="workloadIncome"    column="workload_income"    />
+        <result property="humenCostForecast"    column="humen_cost_forecast"    />
+        <result property="grossProfit"    column="gross_profit"    />
+        <result property="grossProfitMargin"    column="gross_profit_margin"    />
+        <result property="type"    column="type"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <resultMap type="MonthIncomeStatisVo" id="MonthIncomeStatisVoResult">
+        <result property="areaName"    column="area_name"    />
+        <result property="proClaName"    column="pro_cla_name"    />
+        <result property="month"    column="month"    />
+        <result property="averageHumen"    column="average_humen"    />
+        <result property="referenceMonth"    column="reference_month"    />
+        <result property="averagePrice"    column="average_price"    />
+        <result property="workloadIncome"    column="workload_income"    />
+        <result property="humenCostForecast"    column="humen_cost_forecast"    />
+        <result property="grossProfit"    column="gross_profit"    />
+        <result property="grossProfitMargin"    column="gross_profit_margin"    />
+        <result property="type"    column="type"    />
+    </resultMap>
+
+    <resultMap type="MonthIncomeStatisEmpVo" id="MonthIncomeStatisEmpResult">
+        <result property="areaId"    column="area_id"    />
+        <result property="areaName"    column="area_name"    />
+        <result property="proClaNum"    column="pro_cla_num"    />
+        <result property="proClaName"    column="pro_cla_name"    />
+        <result property="averageHumen"    column="average_humen"    />
+    </resultMap>
+
+    <resultMap type="MonthIncomeStatisMDVo" id="MonthIncomeStatisMDResult">
+        <result property="areaId"    column="area_id"    />
+        <result property="areaName"    column="area_name"    />
+        <result property="proClaNum"    column="pro_cla_num"    />
+        <result property="proClaName"    column="pro_cla_name"    />
+        <result property="referenceMonth"    column="reference_month"    />
+    </resultMap>
+
+    <resultMap type="MonthIncomeStatisWHGVo" id="MonthIncomeStatisWHGResult">
+        <result property="areaId"    column="area_id"    />
+        <result property="areaName"    column="area_name"    />
+        <result property="proClaNum"    column="pro_cla_num"    />
+        <result property="proClaName"    column="pro_cla_name"    />
+        <result property="workloadIncome"    column="workload_income"    />
+        <result property="humenCostForecast"    column="humen_cost_forecast"    />
+        <result property="grossProfit"    column="gross_profit"    />
+    </resultMap>
+
+    <resultMap type="MonthWorkIncomeResultVo" id="MonthWorkIncomeResultVoResult">
+        <result property="areaName"    column="area_name"    />
+        <result property="proClaName"    column="pro_cla_name"    />
+        <result property="month"    column="month"    />
+        <result property="workloadIncome"    column="workload_income"    />
+    </resultMap>
+
+    <resultMap type="MonthHumenCostResultVo" id="MonthHumenCostResultVoResult">
+        <result property="areaName"    column="area_name"    />
+        <result property="proClaName"    column="pro_cla_name"    />
+        <result property="month"    column="month"    />
+        <result property="humenCostForecast"    column="humen_cost_forecast"    />
+    </resultMap>
+
+    <sql id="selectMonthIncomeStatisVo">
+        select income_id, area_id, area_name, pro_cla_num, pro_cla_name, month, average_humen, reference_month, average_price, workload_income, humen_cost_forecast, gross_profit, gross_profit_margin, type, create_by, create_time, update_by, update_time from month_income_statis
+    </sql>
+
+    <select id="selectMonthIncomeStatisList" parameterType="MonthIncomeStatis" resultMap="MonthIncomeStatisResult">
+        <include refid="selectMonthIncomeStatisVo"/>
+        <where>  
+            <if test="areaId != null  and areaId != ''"> and area_id = #{areaId}</if>
+            <if test="areaName != null  and areaName != ''"> and area_name like concat('%', #{areaName}, '%')</if>
+            <if test="proClaNum != null  and proClaNum != ''"> and pro_cla_num = #{proClaNum}</if>
+            <if test="proClaName != null  and proClaName != ''"> and pro_cla_name like concat('%', #{proClaName}, '%')</if>
+            <if test="month != null  and month != ''"> and month = #{month}</if>
+            <if test="averageHumen != null "> and average_humen = #{averageHumen}</if>
+            <if test="referenceMonth != null "> and reference_month = #{referenceMonth}</if>
+            <if test="averagePrice != null "> and average_price = #{averagePrice}</if>
+            <if test="workloadIncome != null "> and workload_income = #{workloadIncome}</if>
+            <if test="humenCostForecast != null "> and humen_cost_forecast = #{humenCostForecast}</if>
+            <if test="grossProfit != null "> and gross_profit = #{grossProfit}</if>
+            <if test="grossProfitMargin != null "> and gross_profit_margin = #{grossProfitMargin}</if>
+            <if test="type != null  and type != ''"> and type = #{type}</if>
+        </where>
+    </select>
+    
+    <select id="selectMonthIncomeStatisByIncomeId" parameterType="Integer" resultMap="MonthIncomeStatisResult">
+        <include refid="selectMonthIncomeStatisVo"/>
+        where income_id = #{incomeId}
+    </select>
+        
+    <insert id="insertMonthIncomeStatis" parameterType="MonthIncomeStatis" useGeneratedKeys="true" keyProperty="incomeId">
+        insert into month_income_statis
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="areaId != null">area_id,</if>
+            <if test="areaName != null">area_name,</if>
+            <if test="proClaNum != null">pro_cla_num,</if>
+            <if test="proClaName != null">pro_cla_name,</if>
+            <if test="month != null">month,</if>
+            <if test="averageHumen != null">average_humen,</if>
+            <if test="referenceMonth != null">reference_month,</if>
+            <if test="averagePrice != null">average_price,</if>
+            <if test="workloadIncome != null">workload_income,</if>
+            <if test="humenCostForecast != null">humen_cost_forecast,</if>
+            <if test="grossProfit != null">gross_profit,</if>
+            <if test="grossProfitMargin != null">gross_profit_margin,</if>
+            <if test="type != null and type != ''">type,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="areaId != null">#{areaId},</if>
+            <if test="areaName != null">#{areaName},</if>
+            <if test="proClaNum != null">#{proClaNum},</if>
+            <if test="proClaName != null">#{proClaName},</if>
+            <if test="month != null">#{month},</if>
+            <if test="averageHumen != null">#{averageHumen},</if>
+            <if test="referenceMonth != null">#{referenceMonth},</if>
+            <if test="averagePrice != null">#{averagePrice},</if>
+            <if test="workloadIncome != null">#{workloadIncome},</if>
+            <if test="humenCostForecast != null">#{humenCostForecast},</if>
+            <if test="grossProfit != null">#{grossProfit},</if>
+            <if test="grossProfitMargin != null">#{grossProfitMargin},</if>
+            <if test="type != null and type != ''">#{type},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMonthIncomeStatis" parameterType="MonthIncomeStatis">
+        update month_income_statis
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="areaId != null">area_id = #{areaId},</if>
+            <if test="areaName != null">area_name = #{areaName},</if>
+            <if test="proClaNum != null">pro_cla_num = #{proClaNum},</if>
+            <if test="proClaName != null">pro_cla_name = #{proClaName},</if>
+            <if test="month != null">month = #{month},</if>
+            <if test="averageHumen != null">average_humen = #{averageHumen},</if>
+            <if test="referenceMonth != null">reference_month = #{referenceMonth},</if>
+            <if test="averagePrice != null">average_price = #{averagePrice},</if>
+            <if test="workloadIncome != null">workload_income = #{workloadIncome},</if>
+            <if test="humenCostForecast != null">humen_cost_forecast = #{humenCostForecast},</if>
+            <if test="grossProfit != null">gross_profit = #{grossProfit},</if>
+            <if test="grossProfitMargin != null">gross_profit_margin = #{grossProfitMargin},</if>
+            <if test="type != null and type != ''">type = #{type},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where income_id = #{incomeId}
+    </update>
+
+    <delete id="deleteMonthIncomeStatisByIncomeId" parameterType="Integer">
+        delete from month_income_statis where income_id = #{incomeId}
+    </delete>
+
+    <delete id="deleteMonthIncomeStatisByIncomeIds" parameterType="String">
+        delete from month_income_statis where income_id in 
+        <foreach item="incomeId" collection="array" open="(" separator="," close=")">
+            #{incomeId}
+        </foreach>
+    </delete>
+
+    <select id="selectMonthIncomeStatisVoList" parameterType="String" resultMap="MonthIncomeStatisVoResult">
+        select area_name, pro_cla_name, month, average_humen, reference_month, average_price, workload_income, humen_cost_forecast, gross_profit, gross_profit_margin, type from month_income_statis
+        <where>
+            <if test="month != null and month != ''"> month = #{month}</if>
+        </where>
+    </select>
+
+    <select id="queryMonthIncomeStatisEmp" parameterType="String" resultMap="MonthIncomeStatisEmpResult">
+        select t4.area_id, t4.area_name,t3.pro_cla_num,t3.pro_cla_name,count(t1.emp_id) as average_humen from pm_sign_info t1
+        inner join pm_pro_info t2 on t1.pro_sn=t2.pro_num
+        inner join project_classify_info t3 on t2.pro_cla_num = t3.pro_cla_num
+        inner join area_info t4 on t3.area_id = t4.area_id
+        <where>
+            <if test="month != null and month != ''"> and date_format(t1.sign_dt,'%Y-%m') = #{month}</if>
+        </where>
+        group by t4.area_id,t4.area_name,t3.pro_cla_num,t3.pro_cla_name order by t4.area_id
+    </select>
+
+    <select id="queryMonthIncomeStatisDepart" parameterType="String" resultMap="MonthIncomeStatisEmpResult">
+        select t4.area_id, t4.area_name,t3.pro_cla_num,t3.pro_cla_name,count(t1.emp_id) as average_humen from pm_sign_info t1
+        inner join pm_pro_info t2 on t1.pro_sn=t2.pro_num
+        inner join project_classify_info t3 on t2.pro_cla_num = t3.pro_cla_num
+        inner join area_info t4 on t3.area_id = t4.area_id
+        inner join emp_base_info t5 on t1.emp_id=t5.emp_id and date_format(t1.sign_dt,'%Y-%m')=date_format(t5.emp_departure_time,'%Y-%m')
+        <where>
+            <if test="month != null and month != ''"> and date_format(t1.sign_dt,'%Y-%m') = #{month}</if>
+        </where>
+        group by t4.area_id,t4.area_name,t3.pro_cla_num,t3.pro_cla_name order by t4.area_id
+    </select>
+
+    <select id="queryMonthIncomeStatisMD" parameterType="String" resultMap="MonthIncomeStatisMDResult">
+        select t4.area_id,t4.area_name,t3.pro_cla_num,t3.pro_cla_name,sum(t7.attendance_day)/sum(t6.pro_month_day) as reference_month from pm_sign_info t1
+        inner join pm_pro_info t2 on t1.pro_sn=t2.pro_num
+        inner join project_classify_info t3 on t2.pro_cla_num = t3.pro_cla_num
+        inner join area_info t4 on t3.area_id = t4.area_id
+        left join pm_pro_level t6 on t1.pro_sn = t6.pro_num
+        left join month_emp_statis t7 on t1.pro_sn = t7.pro_num
+        <where>
+            <if test="month != null and month != ''"> and date_format(t1.sign_dt,'%Y-%m') = #{month}</if>
+        </where>
+        group by t4.area_id,t4.area_name,t3.pro_cla_num,t3.pro_cla_name order by t4.area_id
+    </select>
+
+    <select id="queryMonthIncomeStatisWHG" parameterType="String" resultMap="MonthIncomeStatisWHGResult">
+        select t4.area_id, t4.area_name,t3.pro_cla_num,t3.pro_cla_name,sum(t1.income_forecast) as workload_income,sum(humen_cost_forecast) as humen_cost_forecast,sum(gross_profit) as gross_profit from month_emp_statis t1
+        inner join pm_pro_info t2 on t1.pro_num=t2.pro_num
+        inner join project_classify_info t3 on t2.pro_cla_num = t3.pro_cla_num
+        inner join area_info t4 on t3.area_id = t4.area_id
+        <where>
+            <if test="month != null and month != ''"> and t1.month = #{month}</if>
+        </where>
+        group by t4.area_id,t4.area_name,t3.pro_cla_num,t3.pro_cla_name order by t4.area_id
+    </select>
+
+    <insert id="insertMonthIncomeStatisVo" parameterType="MonthIncomeStatisVo">
+        insert into month_income_statis
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="areaName != null">area_name,</if>
+            <if test="proClaName != null">pro_cla_name,</if>
+            <if test="month != null">month,</if>
+            <if test="averageHumen != null">average_humen,</if>
+            <if test="referenceMonth != null">reference_month,</if>
+            <if test="averagePrice != null">average_price,</if>
+            <if test="workloadIncome != null">workload_income,</if>
+            <if test="humenCostForecast != null">humen_cost_forecast,</if>
+            <if test="grossProfit != null">gross_profit,</if>
+            <if test="grossProfitMargin != null">gross_profit_margin,</if>
+            <if test="type != null">type,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="areaName != null">#{areaName},</if>
+            <if test="proClaName != null">#{proClaName},</if>
+            <if test="month != null">#{month},</if>
+            <if test="averageHumen != null">#{averageHumen},</if>
+            <if test="referenceMonth != null">#{referenceMonth},</if>
+            <if test="averagePrice != null">#{averagePrice},</if>
+            <if test="workloadIncome != null">#{workloadIncome},</if>
+            <if test="humenCostForecast != null">#{humenCostForecast},</if>
+            <if test="grossProfit != null">#{grossProfit},</if>
+            <if test="grossProfitMargin != null">#{grossProfitMargin},</if>
+            <if test="type != null">#{type},</if>
+        </trim>
+    </insert>
+
+    <delete id="deleteMonthIncomeStatisVo" parameterType="String">
+        delete from month_income_statis
+        <where>
+            <if test="month != null and month != ''"> month = #{month}</if>
+        </where>
+    </delete>
+
+    <select id="queryWorkloadIncome" parameterType="MonthWorkIncomeQuery" resultMap="MonthWorkIncomeResultVoResult">
+        select area_name, pro_cla_name, month, workload_income from month_income_statis
+        <where>
+            <if test="areaName != null  and areaName != ''"> and area_name = #{areaName}</if>
+            <if test="proClaName != null  and proClaName != ''"> and pro_cla_name = #{proClaName}</if>
+            <if test="startMonth != null and startMonth != ''"><!-- 开始时间检索 -->
+                and month &gt;= #{startMonth}
+            </if>
+            <if test="endMonth != null and endMonth != ''"><!-- 结束时间检索 -->
+                and month &lt;= #{endMonth}
+            </if>
+        </where>
+        group by area_name, pro_cla_name, month
+        order by income_id
+    </select>
+
+    <select id="queryHumenCostForecast" parameterType="MonthHumenCostQuery" resultMap="MonthHumenCostResultVoResult">
+        select area_name, pro_cla_name, month, humen_cost_forecast from month_income_statis
+        <where>
+            <if test="areaName != null  and areaName != ''"> and area_name = #{areaName}</if>
+            <if test="proClaName != null  and proClaName != ''"> and pro_cla_name = #{proClaName}</if>
+            <if test="startMonth != null and startMonth != ''"><!-- 开始时间检索 -->
+                and month &gt;= #{startMonth}
+            </if>
+            <if test="endMonth != null and endMonth != ''"><!-- 结束时间检索 -->
+                and month &lt;= #{endMonth}
+            </if>
+        </where>
+        group by area_name, pro_cla_name, month
+        order by income_id
+    </select>
+</mapper>

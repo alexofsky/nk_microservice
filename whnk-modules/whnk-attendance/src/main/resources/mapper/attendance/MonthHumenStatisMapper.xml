@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.attendance.mapper.MonthHumenStatisMapper">
+
+    <resultMap type="MonthHumenStatis" id="MonthHumenStatisResult">
+        <result property="humenStatisId"    column="humen_statis_id"    />
+        <result property="areaId"    column="area_id"    />
+        <result property="areaName"    column="area_name"    />
+        <result property="proClaNum"    column="pro_cla_num"    />
+        <result property="proClaName"    column="pro_cla_name"    />
+        <result property="month"    column="month"    />
+        <result property="humenCount"    column="humen_count"    />
+        <result property="type"    column="type"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <resultMap type="MonthHumenStatisResultVo" id="MonthHumenStatisResultVoResult">
+        <result property="areaId"    column="area_id"    />
+        <result property="areaName"    column="area_name"    />
+        <result property="proClaNum"    column="pro_cla_num"    />
+        <result property="proClaName"    column="pro_cla_name"    />
+        <result property="signDt"    column="signDt"    />
+        <result property="countNum"    column="countNum"    />
+    </resultMap>
+
+    <sql id="selectMonthHumenStatisVo">
+        select humen_statis_id, area_id, area_name, pro_cla_num, pro_cla_name, month, humen_count, type, create_by, create_time, update_by, update_time from month_humen_statis
+    </sql>
+
+    <select id="selectMonthHumenStatisList" parameterType="MonthHumenStatis" resultMap="MonthHumenStatisResult">
+        <include refid="selectMonthHumenStatisVo"/>
+        <where>
+            <if test="areaId != null  and areaId != ''"> and area_id = #{areaId}</if>
+            <if test="areaName != null  and areaName != ''"> and area_name like concat('%', #{areaName}, '%')</if>
+            <if test="proClaNum != null  and proClaNum != ''"> and pro_cla_num = #{proClaNum}</if>
+            <if test="proClaName != null  and proClaName != ''"> and pro_cla_name like concat('%', #{proClaName}, '%')</if>
+            <if test="month != null  and month != ''"> and month = #{month}</if>
+            <if test="humenCount != null "> and humen_count = #{humenCount}</if>
+            <if test="type != null  and type != ''"> and type = #{type}</if>
+        </where>
+    </select>
+
+    <select id="selectMonthHumenStatisByHumenStatisId" parameterType="Integer" resultMap="MonthHumenStatisResult">
+        <include refid="selectMonthHumenStatisVo"/>
+        where humen_statis_id = #{humenStatisId}
+    </select>
+
+    <insert id="insertMonthHumenStatis" parameterType="MonthHumenStatis" useGeneratedKeys="true" keyProperty="humenStatisId">
+        insert into month_humen_statis
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="areaId != null">area_id,</if>
+            <if test="areaName != null">area_name,</if>
+            <if test="proClaNum != null">pro_cla_num,</if>
+            <if test="proClaName != null">pro_cla_name,</if>
+            <if test="month != null">month,</if>
+            <if test="humenCount != null">humen_count,</if>
+            <if test="type != null and type != ''">type,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="areaId != null">#{areaId},</if>
+            <if test="areaName != null">#{areaName},</if>
+            <if test="proClaNum != null">#{proClaNum},</if>
+            <if test="proClaName != null">#{proClaName},</if>
+            <if test="month != null">#{month},</if>
+            <if test="humenCount != null">#{humenCount},</if>
+            <if test="type != null and type != ''">#{type},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMonthHumenStatis" parameterType="MonthHumenStatis">
+        update month_humen_statis
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="areaId != null">area_id = #{areaId},</if>
+            <if test="areaName != null">area_name = #{areaName},</if>
+            <if test="proClaNum != null">pro_cla_num = #{proClaNum},</if>
+            <if test="proClaName != null">pro_cla_name = #{proClaName},</if>
+            <if test="month != null">month = #{month},</if>
+            <if test="humenCount != null">humen_count = #{humenCount},</if>
+            <if test="type != null and type != ''">type = #{type},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where humen_statis_id = #{humenStatisId}
+    </update>
+
+    <delete id="deleteMonthHumenStatisByHumenStatisId" parameterType="Integer">
+        delete from month_humen_statis where humen_statis_id = #{humenStatisId}
+    </delete>
+
+    <delete id="deleteMonthHumenStatisByHumenStatisIds" parameterType="String">
+        delete from month_humen_statis where humen_statis_id in
+        <foreach item="humenStatisId" collection="array" open="(" separator="," close=")">
+            #{humenStatisId}
+        </foreach>
+    </delete>
+
+    <select id="querySignStatisResult" parameterType="MonthHumenQuery" resultMap="MonthHumenStatisResultVoResult">
+        select t4.area_id, t4.area_name,t3.pro_cla_num,t3.pro_cla_name,date_format(t1.sign_dt,'%Y-%m') as signDt,
+        count(t1.emp_id) as countNum from pm_sign_info t1
+        inner join pm_pro_info t2 on t1.pro_sn=t2.pro_num
+        inner join project_classify_info t3 on t2.pro_cla_num = t3.pro_cla_num
+        <if test="proClaNum != null  and proClaNum != ''">
+            and t3.pro_cla_num = #{proClaNum}
+        </if>
+        inner join area_info t4 on t3.area_id = t4.area_id
+        <if test="areaId != null  and areaId != ''">
+            and t4.area_id = #{areaId}
+        </if>
+        <where>
+            <if test="startMonth != null and startMonth != ''"><!-- 开始时间检索 -->
+                AND date_format(t1.sign_dt,'%Y-%m') &gt;= #{startMonth}
+            </if>
+            <if test="endMonth != null and endMonth != ''"><!-- 结束时间检索 -->
+                AND date_format(t1.sign_dt,'%Y-%m') &lt;= #{endMonth}
+            </if>
+        </where>
+        group by t4.area_id,t4.area_name,t3.pro_cla_num,t3.pro_cla_name,t1.sign_dt order by t4.area_id
+    </select>
+
+    <select id="queryEmpStatisResult" parameterType="MonthHumenQuery" resultMap="MonthHumenStatisResultVoResult">
+        select t4.area_id, t4.area_name,t3.pro_cla_num,t3.pro_cla_name,date_format(t1.sign_dt,'%Y-%m') as signDt,
+        count(t1.emp_id) as countNum from pm_sign_info t1
+        inner join pm_pro_info t2 on t1.pro_sn=t2.pro_num
+        inner join project_classify_info t3 on t2.pro_cla_num = t3.pro_cla_num
+        <if test="proClaNum != null  and proClaNum != ''">
+            and t3.pro_cla_num = #{proClaNum}
+        </if>
+        inner join area_info t4 on t3.area_id = t4.area_id
+        <if test="areaId != null  and areaId != ''">
+            and t4.area_id = #{areaId}
+        </if>
+        inner join emp_base_info t5 on t1.emp_id=t5.emp_id and date_format(t1.sign_dt,'%Y-%m')=date_format(t5.emp_departure_time,'%Y-%m')
+        <where>
+            <if test="startMonth != null and startMonth != ''"><!-- 开始时间检索 -->
+                AND date_format(t1.sign_dt,'%Y-%m') &gt;= #{startMonth}
+            </if>
+            <if test="endMonth != null and endMonth != ''"><!-- 结束时间检索 -->
+                AND date_format(t1.sign_dt,'%Y-%m') &lt;= #{endMonth}
+            </if>
+        </where>
+        group by t4.area_id,t4.area_name,t3.pro_cla_num,t3.pro_cla_name,t1.sign_dt order by t4.area_id
+    </select>
+</mapper>

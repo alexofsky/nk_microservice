@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.attendance.mapper.PmSignInfoMapper">
+
+    <resultMap type="PmSignInfo" id="PmSignInfoResult">
+        <result property="signId"    column="sign_id"    />
+        <result property="signDt"    column="sign_dt"    />
+        <result property="empId"    column="emp_id"    />
+        <result property="empNm"    column="emp_nm"    />
+        <result property="proSn"    column="pro_sn"    />
+        <result property="proName"    column="pro_name"    />
+        <result property="proAttDays"    column="pro_att_days"    />
+        <result property="proOnOffice"    column="pro_on_office"    />
+        <result property="proOffOffice"    column="pro_off_office"    />
+        <result property="surDate90"    column="sur_date90"    />
+        <result property="surDate60"    column="sur_date60"    />
+        <result property="surDate40"    column="sur_date40"    />
+        <result property="surDate20"    column="sur_date20"    />
+        <result property="surDate10"    column="sur_date10"    />
+        <result property="surDateTotal"    column="sur_date_total"    />
+        <result property="surAmountTotal"    column="sur_amount_total"    />
+        <result property="surExtraWork"    column="sur_extra_work"    />
+        <result property="leaveAnnual"    column="leave_annual"    />
+        <result property="leaveSick"    column="leave_sick"    />
+        <result property="leaveAffair"    column="leave_affair"    />
+        <result property="leaveFuneral"    column="leave_funeral"    />
+        <result property="leaveMarriage"    column="leave_marriage"    />
+        <result property="leaveMaternity"    column="leave_maternity"    />
+        <result property="leaveFeeding"    column="leave_feeding"    />
+        <result property="leavePaid"    column="leave_paid"    />
+        <result property="leaveTotal"    column="leave_total"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <resultMap type="PmSignListVo" id="PmSignListVoResult">
+        <result property="signId"    column="sign_id"    />
+        <result property="signDt"    column="sign_dt"    />
+        <result property="empId"    column="emp_id"    />
+        <result property="empNm"    column="emp_nm"    />
+        <result property="proSn"    column="pro_sn"    />
+        <result property="proName"    column="pro_name"    />
+        <result property="proAttDays"    column="pro_att_days"    />
+        <result property="proOnOffice"    column="pro_on_office"    />
+        <result property="proOffOffice"    column="pro_off_office"    />
+        <result property="surDate90"    column="sur_date90"    />
+        <result property="surDate60"    column="sur_date60"    />
+        <result property="surDate40"    column="sur_date40"    />
+        <result property="surDate20"    column="sur_date20"    />
+        <result property="surDate10"    column="sur_date10"    />
+        <result property="surDateTotal"    column="sur_date_total"    />
+        <result property="surAmountTotal"    column="sur_amount_total"    />
+        <result property="surExtraWork"    column="sur_extra_work"    />
+        <result property="leaveAnnual"    column="leave_annual"    />
+        <result property="leaveSick"    column="leave_sick"    />
+        <result property="leaveAffair"    column="leave_affair"    />
+        <result property="leaveFuneral"    column="leave_funeral"    />
+        <result property="leaveMarriage"    column="leave_marriage"    />
+        <result property="leaveMaternity"    column="leave_maternity"    />
+        <result property="leaveFeeding"    column="leave_feeding"    />
+        <result property="leavePaid"    column="leave_paid"    />
+        <result property="leaveTotal"    column="leave_total"    />
+    </resultMap>
+
+    <resultMap type="DailySignListVo" id="DailySignListVoResult">
+        <result property="empId"    column="emp_id"    />
+        <result property="empNm"    column="emp_nm"    />
+        <result property="date"    column="sign_dt"    />
+        <result property="proAttDays"    column="proAttDays"    />
+        <result property="normalAttDays"    column="normalAttDays"    />
+        <result property="leaveAttDays"    column="leaveAttDays"    />
+        <result property="leavePaid"    column="leavePaid"    />
+    </resultMap>
+
+    <sql id="selectPmSignInfoVo">
+        select sign_id, sign_dt, emp_id, emp_nm, pro_sn, pro_name, pro_att_days, pro_on_office, pro_off_office, sur_date90, sur_date60, sur_date40, sur_date20, sur_date10, sur_date_total, sur_amount_total, sur_extra_work, leave_annual, leave_sick, leave_affair, leave_funeral, leave_marriage, leave_maternity, leave_feeding, leave_paid, leave_total, create_by, create_time, update_by, update_time from pm_sign_info
+    </sql>
+
+    <select id="selectPmSignInfoList" parameterType="PmSignInfo" resultMap="PmSignInfoResult">
+        <include refid="selectPmSignInfoVo"/>
+        <where>
+            <if test="signDt != null "> and sign_dt = #{signDt}</if>
+            <if test="empId != null  and empId != ''"> and emp_id = #{empId}</if>
+            <if test="empNm != null  and empNm != ''"> and emp_nm = #{empNm}</if>
+            <if test="proSn != null  and proSn != ''"> and pro_sn = #{proSn}</if>
+            <if test="proName != null  and proName != ''"> and pro_name like concat('%', #{proName}, '%')</if>
+            <if test="proAttDays != null "> and pro_att_days = #{proAttDays}</if>
+            <if test="proOnOffice != null "> and pro_on_office = #{proOnOffice}</if>
+            <if test="proOffOffice != null "> and pro_off_office = #{proOffOffice}</if>
+            <if test="surDate90 != null "> and sur_date90 = #{surDate90}</if>
+            <if test="surDate60 != null "> and sur_date60 = #{surDate60}</if>
+            <if test="surDate40 != null "> and sur_date40 = #{surDate40}</if>
+            <if test="surDate20 != null "> and sur_date20 = #{surDate20}</if>
+            <if test="surDate10 != null "> and sur_date10 = #{surDate10}</if>
+            <if test="surDateTotal != null "> and sur_date_total = #{surDateTotal}</if>
+            <if test="surAmountTotal != null "> and sur_amount_total = #{surAmountTotal}</if>
+            <if test="surExtraWork != null "> and sur_extra_work = #{surExtraWork}</if>
+            <if test="leaveAnnual != null "> and leave_annual = #{leaveAnnual}</if>
+            <if test="leaveSick != null "> and leave_sick = #{leaveSick}</if>
+            <if test="leaveAffair != null "> and leave_affair = #{leaveAffair}</if>
+            <if test="leaveFuneral != null "> and leave_funeral = #{leaveFuneral}</if>
+            <if test="leaveMarriage != null "> and leave_marriage = #{leaveMarriage}</if>
+            <if test="leaveMaternity != null "> and leave_maternity = #{leaveMaternity}</if>
+            <if test="leaveFeeding != null "> and leave_feeding = #{leaveFeeding}</if>
+            <if test="leavePaid != null "> and leave_paid = #{leavePaid}</if>
+            <if test="leaveTotal != null "> and leave_total = #{leaveTotal}</if>
+        </where>
+    </select>
+
+    <select id="selectPmSignInfoBySignId" parameterType="Long" resultMap="PmSignInfoResult">
+        <include refid="selectPmSignInfoVo"/>
+        where sign_id = #{signId}
+    </select>
+
+    <insert id="insertPmSignInfo" parameterType="PmSignInfo" useGeneratedKeys="true" keyProperty="signId">
+        insert into pm_sign_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="signDt != null">sign_dt,</if>
+            <if test="empId != null and empId != ''">emp_id,</if>
+            <if test="empNm != null and empNm != ''">emp_nm,</if>
+            <if test="proSn != null and proSn != ''">pro_sn,</if>
+            <if test="proName != null and proName != ''">pro_name,</if>
+            <if test="proAttDays != null">pro_att_days,</if>
+            <if test="proOnOffice != null">pro_on_office,</if>
+            <if test="proOffOffice != null">pro_off_office,</if>
+            <if test="surDate90 != null">sur_date90,</if>
+            <if test="surDate60 != null">sur_date60,</if>
+            <if test="surDate40 != null">sur_date40,</if>
+            <if test="surDate20 != null">sur_date20,</if>
+            <if test="surDate10 != null">sur_date10,</if>
+            <if test="surDateTotal != null">sur_date_total,</if>
+            <if test="surAmountTotal != null">sur_amount_total,</if>
+            <if test="surExtraWork != null">sur_extra_work,</if>
+            <if test="leaveAnnual != null">leave_annual,</if>
+            <if test="leaveSick != null">leave_sick,</if>
+            <if test="leaveAffair != null">leave_affair,</if>
+            <if test="leaveFuneral != null">leave_funeral,</if>
+            <if test="leaveMarriage != null">leave_marriage,</if>
+            <if test="leaveMaternity != null">leave_maternity,</if>
+            <if test="leaveFeeding != null">leave_feeding,</if>
+            <if test="leavePaid != null">leave_paid,</if>
+            <if test="leaveTotal != null">leave_total,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="signDt != null">#{signDt},</if>
+            <if test="empId != null and empId != ''">#{empId},</if>
+            <if test="empNm != null and empNm != ''">#{empNm},</if>
+            <if test="proSn != null and proSn != ''">#{proSn},</if>
+            <if test="proName != null and proName != ''">#{proName},</if>
+            <if test="proAttDays != null">#{proAttDays},</if>
+            <if test="proOnOffice != null">#{proOnOffice},</if>
+            <if test="proOffOffice != null">#{proOffOffice},</if>
+            <if test="surDate90 != null">#{surDate90},</if>
+            <if test="surDate60 != null">#{surDate60},</if>
+            <if test="surDate40 != null">#{surDate40},</if>
+            <if test="surDate20 != null">#{surDate20},</if>
+            <if test="surDate10 != null">#{surDate10},</if>
+            <if test="surDateTotal != null">#{surDateTotal},</if>
+            <if test="surAmountTotal != null">#{surAmountTotal},</if>
+            <if test="surExtraWork != null">#{surExtraWork},</if>
+            <if test="leaveAnnual != null">#{leaveAnnual},</if>
+            <if test="leaveSick != null">#{leaveSick},</if>
+            <if test="leaveAffair != null">#{leaveAffair},</if>
+            <if test="leaveFuneral != null">#{leaveFuneral},</if>
+            <if test="leaveMarriage != null">#{leaveMarriage},</if>
+            <if test="leaveMaternity != null">#{leaveMaternity},</if>
+            <if test="leaveFeeding != null">#{leaveFeeding},</if>
+            <if test="leavePaid != null">#{leavePaid},</if>
+            <if test="leaveTotal != null">#{leaveTotal},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updatePmSignInfo" parameterType="PmSignInfo">
+        update pm_sign_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="signDt != null">sign_dt = #{signDt},</if>
+            <if test="empId != null and empId != ''">emp_id = #{empId},</if>
+            <if test="empNm != null and empNm != ''">emp_nm = #{empNm},</if>
+            <if test="proSn != null and proSn != ''">pro_sn = #{proSn},</if>
+            <if test="proName != null and proName != ''">pro_name = #{proName},</if>
+            <if test="proAttDays != null">pro_att_days = #{proAttDays},</if>
+            <if test="proOnOffice != null">pro_on_office = #{proOnOffice},</if>
+            <if test="proOffOffice != null">pro_off_office = #{proOffOffice},</if>
+            <if test="surDate90 != null">sur_date90 = #{surDate90},</if>
+            <if test="surDate60 != null">sur_date60 = #{surDate60},</if>
+            <if test="surDate40 != null">sur_date40 = #{surDate40},</if>
+            <if test="surDate20 != null">sur_date20 = #{surDate20},</if>
+            <if test="surDate10 != null">sur_date10 = #{surDate10},</if>
+            <if test="surDateTotal != null">sur_date_total = #{surDateTotal},</if>
+            <if test="surAmountTotal != null">sur_amount_total = #{surAmountTotal},</if>
+            <if test="surExtraWork != null">sur_extra_work = #{surExtraWork},</if>
+            <if test="leaveAnnual != null">leave_annual = #{leaveAnnual},</if>
+            <if test="leaveSick != null">leave_sick = #{leaveSick},</if>
+            <if test="leaveAffair != null">leave_affair = #{leaveAffair},</if>
+            <if test="leaveFuneral != null">leave_funeral = #{leaveFuneral},</if>
+            <if test="leaveMarriage != null">leave_marriage = #{leaveMarriage},</if>
+            <if test="leaveMaternity != null">leave_maternity = #{leaveMaternity},</if>
+            <if test="leaveFeeding != null">leave_feeding = #{leaveFeeding},</if>
+            <if test="leavePaid != null">leave_paid = #{leavePaid},</if>
+            <if test="leaveTotal != null">leave_total = #{leaveTotal},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where sign_id = #{signId}
+    </update>
+
+    <delete id="deletePmSignInfoBySignId" parameterType="Long">
+        delete from pm_sign_info where sign_id = #{signId}
+    </delete>
+
+    <delete id="deletePmSignInfoBySignIds" parameterType="String">
+        delete from pm_sign_info where sign_id in
+        <foreach item="signId" collection="array" open="(" separator="," close=")">
+            #{signId}
+        </foreach>
+    </delete>
+
+    <delete id="deletePmSignInfoBySignDtStr" parameterType="String">
+        delete from pm_sign_info where DATE_FORMAT(sign_dt, '%Y_%m') = #{signDt}
+    </delete>
+
+    <select id="selectPmSignInfoListByQuery" parameterType="PmSignQueryVo" resultMap="PmSignListVoResult">
+        <include refid="selectPmSignInfoVo"/>
+        <where>
+            <if test="empId != null  and empId != ''"> and emp_id = #{empId}</if>
+            <if test="empNm != null  and empNm != ''"> and emp_nm = #{empNm}</if>
+            <if test="proSn != null  and proSn != ''"> and pro_sn = #{proSn}</if>
+            <if test="proName != null  and proName != ''"> and pro_name = #{proName}</if>
+            <if test="startMonth != null"><!-- 开始时间检索 -->
+                AND date_format(sign_dt,'%Y-%m') &gt;= date_format(#{startMonth},'%Y-%m')
+            </if>
+            <if test="endMonth != null"><!-- 结束时间检索 -->
+                AND date_format(sign_dt,'%Y-%m') &lt;= date_format(#{endMonth},'%Y-%m')
+            </if>
+        </where>
+    </select>
+
+    <select id="queryDailySignReport" parameterType="DailySignQueryVo" resultMap="DailySignListVoResult">
+        select emp_id, emp_nm, sign_dt,sum(pro_att_days) as proAttDays,sum(pro_on_office+pro_off_office) as normalAttDays,
+        sum(leave_annual+leave_sick+leave_affair+leave_funeral+leave_marriage+leave_maternity+leave_feeding)/8 as leaveAttDays,
+        sum(leave_paid)/8 as leavePaid from pm_sign_info
+        <where>
+            <if test="empId != null  and empId != ''"> and emp_id = #{empId}</if>
+            <if test="empNm != null  and empNm != ''"> and emp_nm = #{empNm}</if>
+            <if test="startMonth != null"><!-- 开始时间检索 -->
+                AND date_format(sign_dt,'%Y-%m') &gt;= date_format(#{startMonth},'%Y-%m')
+            </if>
+            <if test="endMonth != null"><!-- 结束时间检索 -->
+                AND date_format(sign_dt,'%Y-%m') &lt;= date_format(#{endMonth},'%Y-%m')
+            </if>
+        </where>
+        group by emp_id,emp_nm,sign_dt order by emp_nm asc,sign_dt asc
+    </select>
+
+    <select id="selectPmSignInfoByTime" parameterType="MonthEmpStatisBatchQueryVo" resultMap="PmSignInfoResult">
+        <include refid="selectPmSignInfoVo"/>
+        <where>
+            <if test="startMonth != null"><!-- 开始时间检索 -->
+                AND date_format(sign_dt,'%Y-%m') &gt;=#{startMonth}
+            </if>
+            <if test="endMonth != null"><!-- 结束时间检索 -->
+                AND date_format(sign_dt,'%Y-%m') &lt;= #{endMonth}
+            </if>
+        </where>
+    </select>
+
+    <insert id="insertPmSignInfoBatch" parameterType="java.util.List">
+        insert into pm_sign_info(sign_dt, emp_id, emp_nm, pro_sn, pro_name, pro_att_days, pro_on_office, pro_off_office, sur_date90, sur_date60, sur_date40, sur_date20, sur_date10, sur_date_total, sur_amount_total, sur_extra_work, leave_annual, leave_sick, leave_affair, leave_funeral, leave_marriage, leave_maternity, leave_feeding, leave_paid, leave_total, create_by, create_time, update_by, update_time) values
+        <foreach collection="list" separator="," item="item">
+            (#{item.signDt},#{item.empId},#{item.empNm},#{item.proSn},#{item.proName},#{item.proAttDays},#{item.proOnOffice},
+            #{item.proOffOffice},#{item.surDate90},#{item.surDate60},#{item.surDate40},#{item.surDate20},
+            #{item.surDate10},#{item.surDateTotal},#{item.surAmountTotal},#{item.surExtraWork},#{item.leaveAnnual},
+            #{item.leaveSick},#{item.leaveAffair},#{item.leaveFuneral},#{item.leaveMarriage},
+            #{item.leaveMaternity},#{item.leaveFeeding},#{item.leavePaid},#{item.leaveTotal},
+            #{item.createBy},#{item.createTime},#{item.updateBy},#{item.updateTime})
+        </foreach>
+    </insert>
+
+</mapper>

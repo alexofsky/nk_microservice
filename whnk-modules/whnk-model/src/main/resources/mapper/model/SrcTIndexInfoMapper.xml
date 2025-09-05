@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.model.mapper.SrcTIndexInfoMapper">
+    
+    <resultMap type="SrcTIndexInfo" id="SrcTIndexInfoResult">
+        <result property="id"    column="ID"    />
+        <result property="txDate"    column="TX_DATE"    />
+        <result property="amt"    column="AMT"    />
+        <result property="sum1"    column="SUM1"    />
+        <result property="loanAmt"    column="LOAN_AMT"    />
+        <result property="brCode"    column="BR_CODE"    />
+        <result property="brName"    column="BR_NAME"    />
+        <result property="brLevel"    column="BR_LEVEL"    />
+        <result property="upBrCode"    column="UP_BR_CODE"    />
+        <result property="upBrName"    column="UP_BR_NAME"    />
+        <result property="customerCd"    column="CUSTOMER_CD"    />
+        <result property="customerNm"    column="CUSTOMER_NM"    />
+        <result property="ttshastTplvCgycd"    column="TTSHAST_TPLV_CGYCD"    />
+        <result property="ttshastTplvCgynm"    column="TTSHAST_TPLV_CGYNM"    />
+    </resultMap>
+
+    <sql id="selectSrcTIndexInfoVo">
+        select ID, TX_DATE, AMT, SUM1, LOAN_AMT, BR_CODE, BR_NAME, BR_LEVEL, UP_BR_CODE, UP_BR_NAME, CUSTOMER_CD, CUSTOMER_NM, TTSHAST_TPLV_CGYCD, TTSHAST_TPLV_CGYNM from src_t_index_info
+    </sql>
+
+    <select id="selectSrcTIndexInfoList" parameterType="SrcTIndexInfo" resultMap="SrcTIndexInfoResult">
+        <include refid="selectSrcTIndexInfoVo"/>
+        <where>  
+            <if test="txDate != null  and txDate != ''"> and TX_DATE = #{txDate}</if>
+            <if test="amt != null "> and AMT = #{amt}</if>
+            <if test="sum1 != null "> and SUM1 = #{sum1}</if>
+            <if test="loanAmt != null "> and LOAN_AMT = #{loanAmt}</if>
+            <if test="brCode != null  and brCode != ''"> and BR_CODE = #{brCode}</if>
+            <if test="brName != null  and brName != ''"> and BR_NAME like concat('%', #{brName}, '%')</if>
+            <if test="brLevel != null  and brLevel != ''"> and BR_LEVEL = #{brLevel}</if>
+            <if test="upBrCode != null  and upBrCode != ''"> and UP_BR_CODE = #{upBrCode}</if>
+            <if test="upBrName != null  and upBrName != ''"> and UP_BR_NAME like concat('%', #{upBrName}, '%')</if>
+            <if test="customerCd != null  and customerCd != ''"> and CUSTOMER_CD = #{customerCd}</if>
+            <if test="customerNm != null  and customerNm != ''"> and CUSTOMER_NM = #{customerNm}</if>
+            <if test="ttshastTplvCgycd != null  and ttshastTplvCgycd != ''"> and TTSHAST_TPLV_CGYCD = #{ttshastTplvCgycd}</if>
+            <if test="ttshastTplvCgynm != null  and ttshastTplvCgynm != ''"> and TTSHAST_TPLV_CGYNM = #{ttshastTplvCgynm}</if>
+        </where>
+    </select>
+    
+    <select id="selectSrcTIndexInfoById" parameterType="Long" resultMap="SrcTIndexInfoResult">
+        <include refid="selectSrcTIndexInfoVo"/>
+        where ID = #{id}
+    </select>
+        
+    <insert id="insertSrcTIndexInfo" parameterType="SrcTIndexInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into src_t_index_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="txDate != null">TX_DATE,</if>
+            <if test="amt != null">AMT,</if>
+            <if test="sum1 != null">SUM1,</if>
+            <if test="loanAmt != null">LOAN_AMT,</if>
+            <if test="brCode != null">BR_CODE,</if>
+            <if test="brName != null">BR_NAME,</if>
+            <if test="brLevel != null">BR_LEVEL,</if>
+            <if test="upBrCode != null">UP_BR_CODE,</if>
+            <if test="upBrName != null">UP_BR_NAME,</if>
+            <if test="customerCd != null">CUSTOMER_CD,</if>
+            <if test="customerNm != null">CUSTOMER_NM,</if>
+            <if test="ttshastTplvCgycd != null">TTSHAST_TPLV_CGYCD,</if>
+            <if test="ttshastTplvCgynm != null">TTSHAST_TPLV_CGYNM,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="txDate != null">#{txDate},</if>
+            <if test="amt != null">#{amt},</if>
+            <if test="sum1 != null">#{sum1},</if>
+            <if test="loanAmt != null">#{loanAmt},</if>
+            <if test="brCode != null">#{brCode},</if>
+            <if test="brName != null">#{brName},</if>
+            <if test="brLevel != null">#{brLevel},</if>
+            <if test="upBrCode != null">#{upBrCode},</if>
+            <if test="upBrName != null">#{upBrName},</if>
+            <if test="customerCd != null">#{customerCd},</if>
+            <if test="customerNm != null">#{customerNm},</if>
+            <if test="ttshastTplvCgycd != null">#{ttshastTplvCgycd},</if>
+            <if test="ttshastTplvCgynm != null">#{ttshastTplvCgynm},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSrcTIndexInfo" parameterType="SrcTIndexInfo">
+        update src_t_index_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="txDate != null">TX_DATE = #{txDate},</if>
+            <if test="amt != null">AMT = #{amt},</if>
+            <if test="sum1 != null">SUM1 = #{sum1},</if>
+            <if test="loanAmt != null">LOAN_AMT = #{loanAmt},</if>
+            <if test="brCode != null">BR_CODE = #{brCode},</if>
+            <if test="brName != null">BR_NAME = #{brName},</if>
+            <if test="brLevel != null">BR_LEVEL = #{brLevel},</if>
+            <if test="upBrCode != null">UP_BR_CODE = #{upBrCode},</if>
+            <if test="upBrName != null">UP_BR_NAME = #{upBrName},</if>
+            <if test="customerCd != null">CUSTOMER_CD = #{customerCd},</if>
+            <if test="customerNm != null">CUSTOMER_NM = #{customerNm},</if>
+            <if test="ttshastTplvCgycd != null">TTSHAST_TPLV_CGYCD = #{ttshastTplvCgycd},</if>
+            <if test="ttshastTplvCgynm != null">TTSHAST_TPLV_CGYNM = #{ttshastTplvCgynm},</if>
+        </trim>
+        where ID = #{id}
+    </update>
+
+    <delete id="deleteSrcTIndexInfoById" parameterType="Long">
+        delete from src_t_index_info where ID = #{id}
+    </delete>
+
+    <delete id="deleteSrcTIndexInfoByIds" parameterType="String">
+        delete from src_t_index_info where ID in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

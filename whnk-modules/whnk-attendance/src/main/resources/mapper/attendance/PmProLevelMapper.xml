@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.attendance.mapper.PmProLevelMapper">
+    
+    <resultMap type="PmProLevel" id="PmProLevelResult">
+        <result property="proId"    column="pro_id"    />
+        <result property="proNum"    column="pro_num"    />
+        <result property="proName"    column="pro_name"    />
+        <result property="bankLevelNum"    column="bank_level_num"    />
+        <result property="bankLevelName"    column="bank_level_name"    />
+        <result property="proPriceState"    column="pro_price_state"    />
+        <result property="proDayPrice"    column="pro_day_price"    />
+        <result property="proMonthPrice"    column="pro_month_price"    />
+        <result property="proMonthLevel"    column="pro_month_level"    />
+        <result property="proMonthDay"    column="pro_month_day"    />
+    </resultMap>
+
+    <sql id="selectPmProLevelVo">
+        select pro_id, pro_num, pro_name, bank_level_num, bank_level_name, pro_price_state, pro_day_price, pro_month_price, pro_month_level, pro_month_day, create_by, create_time, update_by, update_time from pm_pro_level
+    </sql>
+
+    <select id="selectPmProLevelList" parameterType="PmProLevel" resultMap="PmProLevelResult">
+        <include refid="selectPmProLevelVo"/>
+        <where>  
+            <if test="proNum != null  and proNum != ''"> and pro_num = #{proNum}</if>
+            <if test="proName != null  and proName != ''"> and pro_name like concat('%', #{proName}, '%')</if>
+            <if test="bankLevelNum != null  and bankLevelNum != ''"> and bank_level_num = #{bankLevelNum}</if>
+            <if test="bankLevelName != null  and bankLevelName != ''"> and bank_level_name like concat('%', #{bankLevelName}, '%')</if>
+            <if test="proPriceState != null  and proPriceState != ''"> and pro_price_state = #{proPriceState}</if>
+            <if test="proDayPrice != null "> and pro_day_price = #{proDayPrice}</if>
+            <if test="proMonthPrice != null "> and pro_month_price = #{proMonthPrice}</if>
+            <if test="proMonthLevel != null "> and pro_month_level = #{proMonthLevel}</if>
+            <if test="proMonthDay != null "> and pro_month_day = #{proMonthDay}</if>
+        </where>
+    </select>
+    
+    <select id="selectPmProLevelByProId" parameterType="Long" resultMap="PmProLevelResult">
+        <include refid="selectPmProLevelVo"/>
+        where pro_id = #{proId}
+    </select>
+        
+    <insert id="insertPmProLevel" parameterType="PmProLevel" useGeneratedKeys="true" keyProperty="proId">
+        insert into pm_pro_level
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="proNum != null and proNum != ''">pro_num,</if>
+            <if test="proName != null and proName != ''">pro_name,</if>
+            <if test="bankLevelNum != null and bankLevelNum != ''">bank_level_num,</if>
+            <if test="bankLevelName != null and bankLevelName != ''">bank_level_name,</if>
+            <if test="proPriceState != null and proPriceState != ''">pro_price_state,</if>
+            <if test="proDayPrice != null">pro_day_price,</if>
+            <if test="proMonthPrice != null">pro_month_price,</if>
+            <if test="proMonthLevel != null">pro_month_level,</if>
+            <if test="proMonthDay != null">pro_month_day,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="proNum != null and proNum != ''">#{proNum},</if>
+            <if test="proName != null and proName != ''">#{proName},</if>
+            <if test="bankLevelNum != null and bankLevelNum != ''">#{bankLevelNum},</if>
+            <if test="bankLevelName != null and bankLevelName != ''">#{bankLevelName},</if>
+            <if test="proPriceState != null and proPriceState != ''">#{proPriceState},</if>
+            <if test="proDayPrice != null">#{proDayPrice},</if>
+            <if test="proMonthPrice != null">#{proMonthPrice},</if>
+            <if test="proMonthLevel != null">#{proMonthLevel},</if>
+            <if test="proMonthDay != null">#{proMonthDay},</if>
+         </trim>
+    </insert>
+
+    <update id="updatePmProLevel" parameterType="PmProLevel">
+        update pm_pro_level
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="proNum != null and proNum != ''">pro_num = #{proNum},</if>
+            <if test="proName != null and proName != ''">pro_name = #{proName},</if>
+            <if test="bankLevelNum != null and bankLevelNum != ''">bank_level_num = #{bankLevelNum},</if>
+            <if test="bankLevelName != null and bankLevelName != ''">bank_level_name = #{bankLevelName},</if>
+            <if test="proPriceState != null and proPriceState != ''">pro_price_state = #{proPriceState},</if>
+            <if test="proDayPrice != null">pro_day_price = #{proDayPrice},</if>
+            <if test="proMonthPrice != null">pro_month_price = #{proMonthPrice},</if>
+            <if test="proMonthLevel != null">pro_month_level = #{proMonthLevel},</if>
+            <if test="proMonthDay != null">pro_month_day = #{proMonthDay},</if>
+        </trim>
+        where pro_id = #{proId}
+    </update>
+
+    <delete id="deletePmProLevelByProId" parameterType="Long">
+        delete from pm_pro_level where pro_id = #{proId}
+    </delete>
+
+    <delete id="deletePmProLevelByProIds" parameterType="String">
+        delete from pm_pro_level where pro_id in 
+        <foreach item="proId" collection="array" open="(" separator="," close=")">
+            #{proId}
+        </foreach>
+    </delete>
+</mapper>

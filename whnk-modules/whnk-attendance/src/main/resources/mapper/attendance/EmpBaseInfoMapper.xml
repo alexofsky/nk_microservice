@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.attendance.mapper.EmpBaseInfoMapper">
+    
+    <resultMap type="EmpBaseInfo" id="EmpBaseInfoResult">
+        <result property="empId"    column="emp_id"    />
+        <result property="empNm"    column="emp_nm"    />
+        <result property="empIdType"    column="emp_id_type"    />
+        <result property="empTel"    column="emp_tel"    />
+        <result property="empSex"    column="emp_sex"    />
+        <result property="empComp"    column="emp_comp"    />
+        <result property="empSkills"    column="emp_skills"    />
+        <result property="empWorkYears"    column="emp_work_years"    />
+        <result property="empBankYears"    column="emp_bank_years"    />
+        <result property="empBankCount"    column="emp_bank_count"    />
+        <result property="empCcbYears"    column="emp_ccb_years"    />
+        <result property="empCcbCount"    column="emp_ccb_count"    />
+        <result property="empOperTime"    column="emp_oper_time"    />
+        <result property="empVerifyStatus"    column="emp_verify_status"    />
+        <result property="empPosition"    column="emp_position"    />
+        <result property="empCompanyYears"    column="emp_company_years"    />
+        <result property="empInTime"    column="emp_in_time"    />
+        <result property="empBiyeTime"    column="emp_biye_time"    />
+        <result property="empXl"    column="emp_xl"    />
+        <result property="empWage"    column="emp_wage"    />
+        <result property="empWorkState"    column="emp_work_state"    />
+        <result property="empDepartureTime"    column="emp_departure_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectEmpBaseInfoVo">
+        select emp_id, emp_nm, emp_id_type, emp_tel, emp_sex, emp_comp, emp_skills, emp_work_years, emp_bank_years, emp_bank_count, emp_ccb_years, emp_ccb_count, emp_oper_time, emp_verify_status, emp_position, emp_company_years, emp_in_time, emp_biye_time, emp_xl, emp_wage, emp_work_state, emp_departure_time, create_by, create_time, update_by, update_time from emp_base_info
+    </sql>
+
+    <select id="selectEmpBaseInfoList" parameterType="EmpBaseInfo" resultMap="EmpBaseInfoResult">
+        <include refid="selectEmpBaseInfoVo"/>
+        <where>  
+            <if test="empNm != null  and empNm != ''"> and emp_nm = #{empNm}</if>
+            <if test="empIdType != null  and empIdType != ''"> and emp_id_type = #{empIdType}</if>
+            <if test="empTel != null  and empTel != ''"> and emp_tel = #{empTel}</if>
+            <if test="empSex != null  and empSex != ''"> and emp_sex = #{empSex}</if>
+            <if test="empComp != null  and empComp != ''"> and emp_comp = #{empComp}</if>
+            <if test="empSkills != null  and empSkills != ''"> and emp_skills = #{empSkills}</if>
+            <if test="empWorkYears != null "> and emp_work_years = #{empWorkYears}</if>
+            <if test="empBankYears != null "> and emp_bank_years = #{empBankYears}</if>
+            <if test="empBankCount != null "> and emp_bank_count = #{empBankCount}</if>
+            <if test="empCcbYears != null "> and emp_ccb_years = #{empCcbYears}</if>
+            <if test="empCcbCount != null "> and emp_ccb_count = #{empCcbCount}</if>
+            <if test="empOperTime != null "> and emp_oper_time = #{empOperTime}</if>
+            <if test="empVerifyStatus != null  and empVerifyStatus != ''"> and emp_verify_status = #{empVerifyStatus}</if>
+            <if test="empPosition != null  and empPosition != ''"> and emp_position = #{empPosition}</if>
+            <if test="empCompanyYears != null "> and emp_company_years = #{empCompanyYears}</if>
+            <if test="empInTime != null "> and emp_in_time = #{empInTime}</if>
+            <if test="empBiyeTime != null "> and emp_biye_time = #{empBiyeTime}</if>
+            <if test="empXl != null  and empXl != ''"> and emp_xl = #{empXl}</if>
+            <if test="empWage != null "> and emp_wage = #{empWage}</if>
+            <if test="empWorkState != null  and empWorkState != ''"> and emp_work_state = #{empWorkState}</if>
+            <if test="empDepartureTime != null "> and emp_departure_time = #{empDepartureTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectEmpBaseInfoByEmpId" parameterType="String" resultMap="EmpBaseInfoResult">
+        <include refid="selectEmpBaseInfoVo"/>
+        where emp_id = #{empId}
+    </select>
+        
+    <insert id="insertEmpBaseInfo" parameterType="EmpBaseInfo">
+        insert into emp_base_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="empId != null">emp_id,</if>
+            <if test="empNm != null and empNm != ''">emp_nm,</if>
+            <if test="empIdType != null">emp_id_type,</if>
+            <if test="empTel != null">emp_tel,</if>
+            <if test="empSex != null">emp_sex,</if>
+            <if test="empComp != null">emp_comp,</if>
+            <if test="empSkills != null">emp_skills,</if>
+            <if test="empWorkYears != null">emp_work_years,</if>
+            <if test="empBankYears != null">emp_bank_years,</if>
+            <if test="empBankCount != null">emp_bank_count,</if>
+            <if test="empCcbYears != null">emp_ccb_years,</if>
+            <if test="empCcbCount != null">emp_ccb_count,</if>
+            <if test="empOperTime != null">emp_oper_time,</if>
+            <if test="empVerifyStatus != null">emp_verify_status,</if>
+            <if test="empPosition != null">emp_position,</if>
+            <if test="empCompanyYears != null">emp_company_years,</if>
+            <if test="empInTime != null">emp_in_time,</if>
+            <if test="empBiyeTime != null">emp_biye_time,</if>
+            <if test="empXl != null">emp_xl,</if>
+            <if test="empWage != null">emp_wage,</if>
+            <if test="empWorkState != null">emp_work_state,</if>
+            <if test="empDepartureTime != null">emp_departure_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="empId != null">#{empId},</if>
+            <if test="empNm != null and empNm != ''">#{empNm},</if>
+            <if test="empIdType != null">#{empIdType},</if>
+            <if test="empTel != null">#{empTel},</if>
+            <if test="empSex != null">#{empSex},</if>
+            <if test="empComp != null">#{empComp},</if>
+            <if test="empSkills != null">#{empSkills},</if>
+            <if test="empWorkYears != null">#{empWorkYears},</if>
+            <if test="empBankYears != null">#{empBankYears},</if>
+            <if test="empBankCount != null">#{empBankCount},</if>
+            <if test="empCcbYears != null">#{empCcbYears},</if>
+            <if test="empCcbCount != null">#{empCcbCount},</if>
+            <if test="empOperTime != null">#{empOperTime},</if>
+            <if test="empVerifyStatus != null">#{empVerifyStatus},</if>
+            <if test="empPosition != null">#{empPosition},</if>
+            <if test="empCompanyYears != null">#{empCompanyYears},</if>
+            <if test="empInTime != null">#{empInTime},</if>
+            <if test="empBiyeTime != null">#{empBiyeTime},</if>
+            <if test="empXl != null">#{empXl},</if>
+            <if test="empWage != null">#{empWage},</if>
+            <if test="empWorkState != null">#{empWorkState},</if>
+            <if test="empDepartureTime != null">#{empDepartureTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmpBaseInfo" parameterType="EmpBaseInfo">
+        update emp_base_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="empNm != null and empNm != ''">emp_nm = #{empNm},</if>
+            <if test="empIdType != null">emp_id_type = #{empIdType},</if>
+            <if test="empTel != null">emp_tel = #{empTel},</if>
+            <if test="empSex != null">emp_sex = #{empSex},</if>
+            <if test="empComp != null">emp_comp = #{empComp},</if>
+            <if test="empSkills != null">emp_skills = #{empSkills},</if>
+            <if test="empWorkYears != null">emp_work_years = #{empWorkYears},</if>
+            <if test="empBankYears != null">emp_bank_years = #{empBankYears},</if>
+            <if test="empBankCount != null">emp_bank_count = #{empBankCount},</if>
+            <if test="empCcbYears != null">emp_ccb_years = #{empCcbYears},</if>
+            <if test="empCcbCount != null">emp_ccb_count = #{empCcbCount},</if>
+            <if test="empOperTime != null">emp_oper_time = #{empOperTime},</if>
+            <if test="empVerifyStatus != null">emp_verify_status = #{empVerifyStatus},</if>
+            <if test="empPosition != null">emp_position = #{empPosition},</if>
+            <if test="empCompanyYears != null">emp_company_years = #{empCompanyYears},</if>
+            <if test="empInTime != null">emp_in_time = #{empInTime},</if>
+            <if test="empBiyeTime != null">emp_biye_time = #{empBiyeTime},</if>
+            <if test="empXl != null">emp_xl = #{empXl},</if>
+            <if test="empWage != null">emp_wage = #{empWage},</if>
+            <if test="empWorkState != null">emp_work_state = #{empWorkState},</if>
+            <if test="empDepartureTime != null">emp_departure_time = #{empDepartureTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where emp_id = #{empId}
+    </update>
+
+    <delete id="deleteEmpBaseInfoByEmpId" parameterType="String">
+        delete from emp_base_info where emp_id = #{empId}
+    </delete>
+
+    <delete id="deleteEmpBaseInfoByEmpIds" parameterType="String">
+        delete from emp_base_info where emp_id in 
+        <foreach item="empId" collection="array" open="(" separator="," close=")">
+            #{empId}
+        </foreach>
+    </delete>
+
+    <resultMap type="EmpBaseInfoListVo" id="EmpBaseInfoListVoResult">
+        <result property="empId"    column="emp_id"    />
+        <result property="empNm"    column="emp_nm"    />
+        <result property="empPosition"    column="emp_position"    />
+        <result property="empTel"    column="emp_tel"    />
+        <result property="empWorkYears"    column="emp_work_years"    />
+        <result property="empCompanyYears"    column="emp_company_years"    />
+        <result property="empInTime"    column="emp_in_time"    />
+        <result property="empBiyeTime"    column="emp_biye_time"    />
+        <result property="empXl"    column="emp_xl"    />
+        <result property="empWage"    column="emp_wage"    />
+        <result property="empWorkState"    column="emp_work_state"    />
+        <result property="empDepartureTime"    column="emp_departure_time"    />
+    </resultMap>
+
+    <resultMap type="EmpBaseListVo" id="EmpBaseListVoResult">
+        <result property="id"    column="emp_id"    />
+        <result property="name"    column="emp_nm"    />
+    </resultMap>
+
+    <sql id="selectEmpBaseInfoListVo">
+        select emp_id, emp_nm, emp_position, emp_tel, emp_work_years, emp_company_years, emp_in_time, emp_biye_time, emp_xl, emp_wage, emp_work_state, emp_departure_time from emp_base_info
+    </sql>
+
+    <select id="selectEmpBaseInfoListVoList" parameterType="EmpBaseInfoQueryVo" resultMap="EmpBaseInfoListVoResult">
+        <include refid="selectEmpBaseInfoListVo"/>
+        <where>
+            <if test="empId != null  and empId != ''"> and emp_id = #{empId}</if>
+            <if test="empNm != null  and empNm != ''"> and emp_nm = #{empNm}</if>
+        </where>
+    </select>
+
+    <select id="selectEmpBaseInfoListVoByEmpId" parameterType="String" resultMap="EmpBaseInfoListVoResult">
+        <include refid="selectEmpBaseInfoListVo"/>
+        where emp_id = #{empId}
+    </select>
+    
+    <select id="checkEmpId" parameterType="String" resultMap="EmpBaseInfoListVoResult">
+        select count(1) from emp_base_info where emp_id = #{empId} limit 1
+    </select>
+
+    <select id="empBaseList" resultMap="EmpBaseListVoResult">
+        select emp_id, emp_nm from emp_base_info
+    </select>
+</mapper>

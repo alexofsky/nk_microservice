@@ -1,0 +1,3 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.whnk.common.log.service.AsyncLogService,\
+  com.whnk.common.log.aspect.LogAspect

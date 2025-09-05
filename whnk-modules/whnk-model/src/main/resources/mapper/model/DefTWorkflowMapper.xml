@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.model.mapper.DefTWorkflowMapper">
+
+    <resultMap type="DefTWorkflow" id="DefTWorkflowResult">
+        <result property="id"    column="id"    />
+        <result property="workflowCode"    column="workflow_code"    />
+        <result property="workflowName"    column="workflow_name"    />
+        <result property="productCode"     column="product_code" />
+        <result property="productName"     column="product_name" />
+        <result property="workflowContent"    column="workflow_content"    />
+        <result property="workflowStatus"    column="workflow_status"    />
+    </resultMap>
+
+    <sql id="selectDefTWorkflowVo">
+        select id, workflow_code, workflow_name, product_code, workflow_content, workflow_status from def_t_workflow
+    </sql>
+
+    <select id="selectDefTWorkflowList" parameterType="DefTWorkflow" resultMap="DefTWorkflowResult">
+        SELECT w.id,w.workflow_code,w.workflow_name,p.product_code,p.product_name,w.workflow_content,w.workflow_status FROM def_t_workflow w JOIN def_t_product_info p on (w.product_code = p.product_code)
+        <where>
+            <if test="workflowCode != null  and workflowCode != ''"> and w.workflow_code = #{workflowCode}</if>
+            <if test="workflowName != null  and workflowName != ''"> and w.workflow_name like concat('%', #{workflowName}, '%')</if>
+            <if test="productCode != null  and productCode != ''"> and p.product_code = #{productCode}</if>
+            <if test="workflowContent != null  and workflowContent != ''"> and w.workflow_content = #{workflowContent}</if>
+            <if test="workflowStatus != null  and workflowStatus != ''"> and w.workflow_status = #{workflowStatus}</if>
+        </where>
+    </select>
+
+    <select id="selectDefTWorkflowById" parameterType="Long" resultMap="DefTWorkflowResult">
+        <include refid="selectDefTWorkflowVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertDefTWorkflow" parameterType="DefTWorkflow" useGeneratedKeys="true" keyProperty="id">
+        insert into def_t_workflow
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="workflowCode != null and workflowCode != ''">workflow_code,</if>
+            <if test="workflowName != null and workflowName != ''">workflow_name,</if>
+            <if test="productCode != null and productCode != ''">product_code,</if>
+            <if test="workflowContent != null">workflow_content,</if>
+            <if test="workflowStatus != null and workflowStatus != ''">workflow_status,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="workflowCode != null and workflowCode != ''">#{workflowCode},</if>
+            <if test="workflowName != null and workflowName != ''">#{workflowName},</if>
+            <if test="productCode != null and productCode != ''">#{productCode},</if>
+            <if test="workflowContent != null">#{workflowContent},</if>
+            <if test="workflowStatus != null and workflowStatus != ''">#{workflowStatus},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDefTWorkflow" parameterType="DefTWorkflow">
+        update def_t_workflow
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="workflowCode != null and workflowCode != ''">workflow_code = #{workflowCode},</if>
+            <if test="workflowName != null and workflowName != ''">workflow_name = #{workflowName},</if>
+            <if test="productCode != null and productCode != ''">product_code = #{productCode},</if>
+            <if test="workflowContent != null">workflow_content = #{workflowContent},</if>
+            <if test="workflowStatus != null and workflowStatus != ''">workflow_status = #{workflowStatus},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDefTWorkflowById" parameterType="Long">
+        delete from def_t_workflow where id = #{id}
+    </delete>
+
+    <delete id="deleteDefTWorkflowByIds" parameterType="String">
+        delete from def_t_workflow where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+
+    <select id="selectDefTWorkflowByWorkflowCode" parameterType="String" resultMap="DefTWorkflowResult">
+        <include refid="selectDefTWorkflowVo"/>
+        where workflow_code = #{workflowCode}
+    </select>
+
+    <select id="selectDefTWorkflowByWorkflowName" parameterType="String" resultMap="DefTWorkflowResult">
+        <include refid="selectDefTWorkflowVo"/>
+        where workflow_Name = #{workflowCodeName}
+    </select>
+</mapper>

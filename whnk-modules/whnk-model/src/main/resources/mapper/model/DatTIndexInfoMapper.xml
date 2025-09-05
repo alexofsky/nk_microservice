@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.model.mapper.DatTIndexInfoMapper">
+    <resultMap type="DatTIndexInfo" id="DatTIndexInfoResult">
+        <result property="id" column="ID"/>
+        <result property="timeType" column="TIME_TYPE"/>
+        <result property="timestring" column="TIMESTRING"/>
+        <result property="indexCode" column="INDEX_CODE"/>
+        <result property="indexName" column="INDEX_NAME"/>
+        <result property="indexValue" column="INDEX_VALUE"/>
+        <result property="brCode" column="BR_CODE"/>
+        <result property="brName" column="BR_NAME"/>
+        <result property="brLevel" column="BR_LEVEL"/>
+        <result property="upBrCode" column="UP_BR_CODE"/>
+        <result property="upBrName" column="UP_BR_NAME"/>
+        <result property="customerCd" column="CUSTOMER_CD"/>
+        <result property="customerNm" column="CUSTOMER_NM"/>
+        <result property="ttshastTplvCgycd" column="TTSHAST_TPLV_CGYCD"/>
+        <result property="ttshastTplvCgynm" column="TTSHAST_TPLV_CGYNM"/>
+    </resultMap>
+    <resultMap type="AreaInfoVo" id="AreaInfoResult">
+        <result property="name" column="INDEX_NAME"/>
+        <result property="value" column="INDEX_VALUE"/>
+    </resultMap>
+
+    <sql id="selectDatTIndexInfoVo">
+        select ID,
+               TIME_TYPE,
+               TIMESTRING,
+               INDEX_CODE,
+               INDEX_NAME,
+               INDEX_VALUE,
+               BR_CODE,
+               BR_NAME,
+               BR_LEVEL,
+               UP_BR_CODE,
+               UP_BR_NAME,
+               CUSTOMER_CD,
+               CUSTOMER_NM,
+               TTSHAST_TPLV_CGYCD,
+               TTSHAST_TPLV_CGYNM
+        from dat_t_index_info
+    </sql>
+
+    <select id="selectDatTIndexInfoList" parameterType="DatTIndexInfo" resultMap="DatTIndexInfoResult">
+        <include refid="selectDatTIndexInfoVo"/>
+        <where>
+            <if test="timeType != null  and timeType != ''">
+                and TIME_TYPE = #{timeType}
+            </if>
+            <if test="timestring != null  and timestring != ''">
+                and TIMESTRING = #{timestring}
+            </if>
+            <if test="indexCode != null  and indexCode != ''">
+                and INDEX_CODE = #{indexCode}
+            </if>
+            <if test="indexName != null  and indexName != ''">
+                and INDEX_NAME like concat('%', #{indexName}, '%')
+            </if>
+            <if test="indexValue != null">
+                and INDEX_VALUE = #{indexValue}
+            </if>
+            <if test="brCode != null  and brCode != ''">
+                and BR_CODE = #{brCode}
+            </if>
+            <if test="brName != null  and brName != ''">
+                and BR_NAME like concat('%', #{brName}, '%')
+            </if>
+            <if test="brLevel != null  and brLevel != ''">
+                and BR_LEVEL = #{brLevel}
+            </if>
+            <if test="upBrCode != null  and upBrCode != ''">
+                and UP_BR_CODE = #{upBrCode}
+            </if>
+            <if test="upBrName != null  and upBrName != ''">
+                and UP_BR_NAME like concat('%', #{upBrName}, '%')
+            </if>
+            <if test="customerCd != null  and customerCd != ''">
+                and CUSTOMER_CD = #{customerCd}
+            </if>
+            <if test="customerNm != null  and customerNm != ''">
+                and CUSTOMER_NM = #{customerNm}
+            </if>
+            <if test="ttshastTplvCgycd != null  and ttshastTplvCgycd != ''">
+                and TTSHAST_TPLV_CGYCD = #{ttshastTplvCgycd}
+            </if>
+            <if test="ttshastTplvCgynm != null  and ttshastTplvCgynm != ''">
+                and TTSHAST_TPLV_CGYNM = #{ttshastTplvCgynm}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectDatTIndexInfoList1" parameterType="DatTIndexInfo" resultMap="DatTIndexInfoResult">
+        <include refid="selectDatTIndexInfoVo"/>
+        <where>
+            <if test="timestring != null  and timestring != ''">
+                and TIMESTRING = #{timestring}
+            </if>
+            <if test="indexCode != null  and indexCode != ''">
+                and INDEX_CODE = #{indexCode}
+            </if>
+            <if test="brCode != null  and brCode != ''">
+                and BR_CODE != #{brCode}
+            </if>
+            <if test="brName != null  and brName != ''">
+                and BR_NAME like concat('%'
+                  , #{brName}
+                  , '%')
+            </if>
+        </where>
+        order by INDEX_VALUE
+    </select>
+
+    <select id="selectDatTIndexInfoList2" parameterType="DatTIndexInfo" resultMap="DatTIndexInfoResult">
+                SELECT t.TTSHAST_TPLV_CGYNM,
+                       t.TTSHAST_TPLV_CGYCD,
+                       sum(t.INDEX_VALUE) as INDEX_VALUE
+                FROM dat_t_index_info t
+        <where>
+            <if test="timestring != null  and timestring != ''">
+                and TIMESTRING = #{timestring}
+            </if>
+            <if test="indexCode != null  and indexCode != ''">
+                and INDEX_CODE = #{indexCode}
+            </if>
+            <if test="brCode != null  and brCode != ''">
+                and BR_CODE = #{brCode}
+            </if>
+        </where>
+                GROUP BY t.TTSHAST_TPLV_CGYCD,
+                         t.TTSHAST_TPLV_CGYNM;
+    </select>
+
+    <select id="selectAreaInfoList" parameterType="DatTIndexInfo" resultMap="AreaInfoResult">
+        <include refid="selectDatTIndexInfoVo"/>
+        <where>
+            <if test="timestring != null  and timestring != ''">
+                and TIMESTRING = #{timestring}
+            </if>
+            <if test="brCode != null  and brCode != ''">
+                and BR_CODE = #{brCode}
+            </if>
+            <if test="ttshastTplvCgycd != null  and ttshastTplvCgycd != ''">
+                and TTSHAST_TPLV_CGYCD = #{ttshastTplvCgycd}
+            </if>
+            <if test="ttshastTplvCgynm != null  and ttshastTplvCgynm != ''">
+                and TTSHAST_TPLV_CGYNM = #{ttshastTplvCgynm}
+            </if>
+        </where>
+    </select>
+
+
+    <select id="selectDatTIndexInfoById" parameterType="Long" resultMap="DatTIndexInfoResult">
+        <include refid="selectDatTIndexInfoVo"/>
+        where ID = #{id}
+    </select>
+
+    <insert id="insertDatTIndexInfo" parameterType="DatTIndexInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into dat_t_index_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="timeType != null">
+                TIME_TYPE,
+            </if>
+            <if test="timestring != null">
+                TIMESTRING,
+            </if>
+            <if test="indexCode != null">
+                INDEX_CODE,
+            </if>
+            <if test="indexName != null">
+                INDEX_NAME,
+            </if>
+            <if test="indexValue != null">
+                INDEX_VALUE,
+            </if>
+            <if test="brCode != null">
+                BR_CODE,
+            </if>
+            <if test="brName != null">
+                BR_NAME,
+            </if>
+            <if test="brLevel != null">
+                BR_LEVEL,
+            </if>
+            <if test="upBrCode != null">
+                UP_BR_CODE,
+            </if>
+            <if test="upBrName != null">
+                UP_BR_NAME,
+            </if>
+            <if test="customerCd != null">
+                CUSTOMER_CD,
+            </if>
+            <if test="customerNm != null">
+                CUSTOMER_NM,
+            </if>
+            <if test="ttshastTplvCgycd != null">
+                TTSHAST_TPLV_CGYCD,
+            </if>
+            <if test="ttshastTplvCgynm != null">
+                TTSHAST_TPLV_CGYNM,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="timeType != null">
+                #{timeType},
+            </if>
+            <if test="timestring != null">
+                #{timestring},
+            </if>
+            <if test="indexCode != null">
+                #{indexCode},
+            </if>
+            <if test="indexName != null">
+                #{indexName},
+            </if>
+            <if test="indexValue != null">
+                #{indexValue},
+            </if>
+            <if test="brCode != null">
+                #{brCode},
+            </if>
+            <if test="brName != null">
+                #{brName},
+            </if>
+            <if test="brLevel != null">
+                #{brLevel},
+            </if>
+            <if test="upBrCode != null">
+                #{upBrCode},
+            </if>
+            <if test="upBrName != null">
+                #{upBrName},
+            </if>
+            <if test="customerCd != null">
+                #{customerCd},
+            </if>
+            <if test="customerNm != null">
+                #{customerNm},
+            </if>
+            <if test="ttshastTplvCgycd != null">
+                #{ttshastTplvCgycd},
+            </if>
+            <if test="ttshastTplvCgynm != null">
+                #{ttshastTplvCgynm},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateDatTIndexInfo" parameterType="DatTIndexInfo">
+        update dat_t_index_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="timeType != null">
+                TIME_TYPE = #{timeType},
+            </if>
+            <if test="timestring != null">
+                TIMESTRING = #{timestring},
+            </if>
+            <if test="indexCode != null">
+                INDEX_CODE = #{indexCode},
+            </if>
+            <if test="indexName != null">
+                INDEX_NAME = #{indexName},
+            </if>
+            <if test="indexValue != null">
+                INDEX_VALUE = #{indexValue},
+            </if>
+            <if test="brCode != null">
+                BR_CODE = #{brCode},
+            </if>
+            <if test="brName != null">
+                BR_NAME = #{brName},
+            </if>
+            <if test="brLevel != null">
+                BR_LEVEL = #{brLevel},
+            </if>
+            <if test="upBrCode != null">
+                UP_BR_CODE = #{upBrCode},
+            </if>
+            <if test="upBrName != null">
+                UP_BR_NAME = #{upBrName},
+            </if>
+            <if test="customerCd != null">
+                CUSTOMER_CD = #{customerCd},
+            </if>
+            <if test="customerNm != null">
+                CUSTOMER_NM = #{customerNm},
+            </if>
+            <if test="ttshastTplvCgycd != null">
+                TTSHAST_TPLV_CGYCD = #{ttshastTplvCgycd},
+            </if>
+            <if test="ttshastTplvCgynm != null">
+                TTSHAST_TPLV_CGYNM = #{ttshastTplvCgynm},
+            </if>
+        </trim>
+        where ID = #{id}
+    </update>
+
+    <delete id="deleteDatTIndexInfoById" parameterType="Long">
+        delete
+        from dat_t_index_info
+        where ID = #{id}
+    </delete>
+
+    <delete id="deleteDatTIndexInfoByIds" parameterType="String">
+        delete
+        from dat_t_index_info where ID in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.model.mapper.FlwTScheduleRunStatusMapper">
+    
+    <resultMap type="FlwTScheduleRunStatus" id="FlwTScheduleRunStatusResult">
+        <result property="id"    column="id"    />
+        <result property="custId"    column="CUST_ID"    />
+        <result property="modelId"    column="MODEL_ID"    />
+        <result property="executeStatus"    column="EXECUTE_STATUS"    />
+        <result property="executeStartTime"    column="EXECUTE_START_TIME"    />
+        <result property="executeEndTime"    column="EXECUTE_END_TIME"    />
+    </resultMap>
+
+    <sql id="selectFlwTScheduleRunStatusVo">
+        select id, CUST_ID, MODEL_ID, EXECUTE_STATUS, EXECUTE_START_TIME, EXECUTE_END_TIME from flw_t_schedule_run_status
+    </sql>
+
+    <select id="selectFlwTScheduleRunStatusList" parameterType="FlwTScheduleRunStatus" resultMap="FlwTScheduleRunStatusResult">
+        <include refid="selectFlwTScheduleRunStatusVo"/>
+        <where>  
+            <if test="custId != null  and custId != ''"> and CUST_ID = #{custId}</if>
+            <if test="modelId != null  and modelId != ''"> and MODEL_ID = #{modelId}</if>
+            <if test="executeStatus != null  and executeStatus != ''"> and EXECUTE_STATUS = #{executeStatus}</if>
+            <if test="executeStartTime != null "> and EXECUTE_START_TIME = #{executeStartTime}</if>
+            <if test="executeEndTime != null "> and EXECUTE_END_TIME = #{executeEndTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectFlwTScheduleRunStatusById" parameterType="Long" resultMap="FlwTScheduleRunStatusResult">
+        <include refid="selectFlwTScheduleRunStatusVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertFlwTScheduleRunStatus" parameterType="FlwTScheduleRunStatus" useGeneratedKeys="true" keyProperty="id">
+        insert into flw_t_schedule_run_status
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="custId != null">CUST_ID,</if>
+            <if test="modelId != null and modelId != ''">MODEL_ID,</if>
+            <if test="executeStatus != null and executeStatus != ''">EXECUTE_STATUS,</if>
+            <if test="executeStartTime != null">EXECUTE_START_TIME,</if>
+            <if test="executeEndTime != null">EXECUTE_END_TIME,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="custId != null">#{custId},</if>
+            <if test="modelId != null and modelId != ''">#{modelId},</if>
+            <if test="executeStatus != null and executeStatus != ''">#{executeStatus},</if>
+            <if test="executeStartTime != null">#{executeStartTime},</if>
+            <if test="executeEndTime != null">#{executeEndTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateFlwTScheduleRunStatus" parameterType="FlwTScheduleRunStatus">
+        update flw_t_schedule_run_status
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="custId != null">CUST_ID = #{custId},</if>
+            <if test="modelId != null and modelId != ''">MODEL_ID = #{modelId},</if>
+            <if test="executeStatus != null and executeStatus != ''">EXECUTE_STATUS = #{executeStatus},</if>
+            <if test="executeStartTime != null">EXECUTE_START_TIME = #{executeStartTime},</if>
+            <if test="executeEndTime != null">EXECUTE_END_TIME = #{executeEndTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteFlwTScheduleRunStatusById" parameterType="Long">
+        delete from flw_t_schedule_run_status where id = #{id}
+    </delete>
+
+    <delete id="deleteFlwTScheduleRunStatusByIds" parameterType="String">
+        delete from flw_t_schedule_run_status where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

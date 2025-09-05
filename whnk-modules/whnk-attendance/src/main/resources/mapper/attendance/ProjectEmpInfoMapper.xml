@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.attendance.mapper.ProjectEmpInfoMapper">
+    
+    <resultMap type="ProjectEmpInfo" id="ProjectEmpInfoResult">
+        <result property="proEmpId"    column="pro_emp_id"    />
+        <result property="proNum"    column="pro_num"    />
+        <result property="proName"    column="pro_name"    />
+        <result property="empId"    column="emp_id"    />
+        <result property="empNm"    column="emp_nm"    />
+        <result property="rankTime"    column="rank_time"    />
+        <result property="bankLevelNum"    column="bank_level_num"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectProjectEmpInfoVo">
+        select pro_emp_id, pro_num, pro_name, emp_id, emp_nm, rank_time, bank_level_num, create_by, create_time, update_by, update_time from project_emp_info
+    </sql>
+
+    <select id="selectProjectEmpInfoList" parameterType="ProjectEmpInfo" resultMap="ProjectEmpInfoResult">
+        <include refid="selectProjectEmpInfoVo"/>
+        <where>  
+            <if test="proNum != null  and proNum != ''"> and pro_num = #{proNum}</if>
+            <if test="proName != null  and proName != ''"> and pro_name like concat('%', #{proName}, '%')</if>
+            <if test="empId != null  and empId != ''"> and emp_id = #{empId}</if>
+            <if test="empNm != null  and empNm != ''"> and emp_nm = #{empNm}</if>
+            <if test="rankTime != null "> and rank_time = #{rankTime}</if>
+            <if test="bankLevelNum != null  and bankLevelNum != ''"> and bank_level_num = #{bankLevelNum}</if>
+        </where>
+    </select>
+    
+    <select id="selectProjectEmpInfoByProEmpId" parameterType="Long" resultMap="ProjectEmpInfoResult">
+        <include refid="selectProjectEmpInfoVo"/>
+        where pro_emp_id = #{proEmpId}
+    </select>
+        
+    <insert id="insertProjectEmpInfo" parameterType="ProjectEmpInfo" useGeneratedKeys="true" keyProperty="proEmpId">
+        insert into project_emp_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="proNum != null and proNum != ''">pro_num,</if>
+            <if test="proName != null and proName != ''">pro_name,</if>
+            <if test="empId != null and empId != ''">emp_id,</if>
+            <if test="empNm != null and empNm != ''">emp_nm,</if>
+            <if test="rankTime != null">rank_time,</if>
+            <if test="bankLevelNum != null and bankLevelNum != ''">bank_level_num,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="proNum != null and proNum != ''">#{proNum},</if>
+            <if test="proName != null and proName != ''">#{proName},</if>
+            <if test="empId != null and empId != ''">#{empId},</if>
+            <if test="empNm != null and empNm != ''">#{empNm},</if>
+            <if test="rankTime != null">#{rankTime},</if>
+            <if test="bankLevelNum != null and bankLevelNum != ''">#{bankLevelNum},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateProjectEmpInfo" parameterType="ProjectEmpInfo">
+        update project_emp_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="proNum != null and proNum != ''">pro_num = #{proNum},</if>
+            <if test="proName != null and proName != ''">pro_name = #{proName},</if>
+            <if test="empId != null and empId != ''">emp_id = #{empId},</if>
+            <if test="empNm != null and empNm != ''">emp_nm = #{empNm},</if>
+            <if test="rankTime != null">rank_time = #{rankTime},</if>
+            <if test="bankLevelNum != null and bankLevelNum != ''">bank_level_num = #{bankLevelNum},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where pro_emp_id = #{proEmpId}
+    </update>
+
+    <delete id="deleteProjectEmpInfoByProEmpId" parameterType="Long">
+        delete from project_emp_info where pro_emp_id = #{proEmpId}
+    </delete>
+
+    <delete id="deleteProjectEmpInfoByProEmpIds" parameterType="String">
+        delete from project_emp_info where pro_emp_id in 
+        <foreach item="proEmpId" collection="array" open="(" separator="," close=")">
+            #{proEmpId}
+        </foreach>
+    </delete>
+
+    <resultMap type="ProjectEmpInfoListVo" id="ProjectEmpInfoListVoResult">
+        <result property="proEmpId"    column="pro_emp_id"    />
+        <result property="proNum"    column="pro_num"    />
+        <result property="proName"    column="pro_name"    />
+        <result property="empId"    column="emp_id"    />
+        <result property="empNm"    column="emp_nm"    />
+        <result property="rankTime"    column="rank_time"    />
+        <result property="bankLevelNum"    column="bank_level_num"    />
+    </resultMap>
+
+    <sql id="selectProjectEmpInfoListVo">
+        select pro_emp_id, pro_num, pro_name, emp_id, emp_nm, rank_time, bank_level_num from project_emp_info
+    </sql>
+
+    <select id="selectProjectEmpInfoListVoList" parameterType="ProjectEmpInfoQueryVo" resultMap="ProjectEmpInfoListVoResult">
+        <include refid="selectProjectEmpInfoListVo"/>
+        <where>
+            <if test="proNum != null  and proNum != ''"> and pro_num = #{proNum}</if>
+            <if test="proName != null  and proName != ''"> and pro_name like concat('%', #{proName}, '%')</if>
+            <if test="empId != null  and empId != ''"> and emp_id = #{empId}</if>
+            <if test="empNm != null  and empNm != ''"> and emp_nm = #{empNm}</if>
+        </where>
+    </select>
+
+    <select id="selectProjectEmpInfoListVoByProEmpId" parameterType="Long" resultMap="ProjectEmpInfoListVoResult">
+        <include refid="selectProjectEmpInfoListVo"/>
+        where pro_emp_id = #{proEmpId}
+    </select>
+
+    <select id="selectProjectEmpInfoListVoByPER" parameterType="ProjectEmpInfoCheckVo" resultMap="ProjectEmpInfoListVoResult">
+        <include refid="selectProjectEmpInfoListVo"/>
+        where pro_num = #{proNum} and emp_id = #{empId} and rank_time = #{rankTime}
+    </select>
+
+    <select id="checkPER" parameterType="ProjectEmpInfoCheckVo" resultMap="ProjectEmpInfoListVoResult">
+        select pro_emp_id, pro_num, emp_id, rank_time from project_emp_info where pro_num = #{proNum} and emp_id = #{empId} and rank_time = #{rankTime} limit 1;
+    </select>
+</mapper>

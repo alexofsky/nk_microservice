@@ -1,0 +1,2 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.whnk.attendance.api.factory.RemoteMonthEmpStatisFallbackFactory

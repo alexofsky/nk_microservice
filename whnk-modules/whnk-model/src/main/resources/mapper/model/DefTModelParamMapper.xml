@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.model.mapper.DefTModelParamMapper">
+    
+    <resultMap type="DefTModelParam" id="DefTModelParamResult">
+        <result property="id"    column="ID"    />
+        <result property="modelId"    column="MODEL_ID"    />
+        <result property="paramId"    column="PARAM_ID"    />
+        <result property="paramName"    column="PARAM_NAME"    />
+        <result property="paramValue"    column="PARAM_VALUE"    />
+        <result property="paramType"    column="PARAM_TYPE"    />
+        <result property="status"    column="STATUS"    />
+    </resultMap>
+
+    <sql id="selectDefTModelParamVo">
+        select ID, MODEL_ID, PARAM_ID, PARAM_NAME, PARAM_VALUE, PARAM_TYPE, STATUS from def_t_model_param
+    </sql>
+
+    <select id="selectDefTModelParamList" parameterType="DefTModelParam" resultMap="DefTModelParamResult">
+        <include refid="selectDefTModelParamVo"/>
+        <where>  
+            <if test="modelId != null  and modelId != ''"> and MODEL_ID = #{modelId}</if>
+            <if test="paramId != null  and paramId != ''"> and PARAM_ID = #{paramId}</if>
+            <if test="paramName != null  and paramName != ''"> and PARAM_NAME like concat('%', #{paramName}, '%')</if>
+            <if test="paramValue != null  and paramValue != ''"> and PARAM_VALUE = #{paramValue}</if>
+            <if test="paramType != null  and paramType != ''"> and PARAM_TYPE = #{paramType}</if>
+            <if test="status != null  and status != ''"> and STATUS = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectDefTModelParamById" parameterType="Long" resultMap="DefTModelParamResult">
+        <include refid="selectDefTModelParamVo"/>
+        where ID = #{id}
+    </select>
+        
+    <insert id="insertDefTModelParam" parameterType="DefTModelParam" useGeneratedKeys="true" keyProperty="id">
+        insert into def_t_model_param
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="modelId != null and modelId != ''">MODEL_ID,</if>
+            <if test="paramId != null and paramId != ''">PARAM_ID,</if>
+            <if test="paramName != null and paramName != ''">PARAM_NAME,</if>
+            <if test="paramValue != null and paramValue != ''">PARAM_VALUE,</if>
+            <if test="paramType != null">PARAM_TYPE,</if>
+            <if test="status != null and status != ''">STATUS,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="modelId != null and modelId != ''">#{modelId},</if>
+            <if test="paramId != null and paramId != ''">#{paramId},</if>
+            <if test="paramName != null and paramName != ''">#{paramName},</if>
+            <if test="paramValue != null and paramValue != ''">#{paramValue},</if>
+            <if test="paramType != null">#{paramType},</if>
+            <if test="status != null and status != ''">#{status},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDefTModelParam" parameterType="DefTModelParam">
+        update def_t_model_param
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="modelId != null and modelId != ''">MODEL_ID = #{modelId},</if>
+            <if test="paramId != null and paramId != ''">PARAM_ID = #{paramId},</if>
+            <if test="paramName != null and paramName != ''">PARAM_NAME = #{paramName},</if>
+            <if test="paramValue != null and paramValue != ''">PARAM_VALUE = #{paramValue},</if>
+            <if test="paramType != null">PARAM_TYPE = #{paramType},</if>
+            <if test="status != null and status != ''">STATUS = #{status},</if>
+        </trim>
+        where ID = #{id}
+    </update>
+
+    <delete id="deleteDefTModelParamById" parameterType="Long">
+        delete from def_t_model_param where ID = #{id}
+    </delete>
+
+    <delete id="deleteDefTModelParamByIds" parameterType="String">
+        delete from def_t_model_param where ID in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

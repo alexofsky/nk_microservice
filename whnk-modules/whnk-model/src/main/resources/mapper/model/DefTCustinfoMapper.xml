@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.model.mapper.DefTCustinfoMapper">
+    
+    <resultMap type="DefTCustinfo" id="DefTCustinfoResult">
+        <result property="id"    column="ID"    />
+        <result property="custId"    column="CUST_ID"    />
+        <result property="custName"    column="CUST_NAME"    />
+        <result property="custLevel"    column="CUST_LEVEL"    />
+        <result property="custDept"    column="CUST_DEPT"    />
+        <result property="custNotice"    column="CUST_NOTICE"    />
+        <result property="dataSourceNotice"    column="DATA_SOURCE_NOTICE"    />
+        <result property="status"    column="STATUS"    />
+    </resultMap>
+
+    <sql id="selectDefTCustinfoVo">
+        select ID, CUST_ID, CUST_NAME, CUST_LEVEL, CUST_DEPT, CUST_NOTICE, DATA_SOURCE_NOTICE, STATUS from def_t_custinfo
+    </sql>
+
+    <select id="selectDefTCustinfoList" parameterType="DefTCustinfo" resultMap="DefTCustinfoResult">
+        <include refid="selectDefTCustinfoVo"/>
+        <where>  
+            <if test="custId != null  and custId != ''"> and CUST_ID = #{custId}</if>
+            <if test="custName != null  and custName != ''"> and CUST_NAME like concat('%', #{custName}, '%')</if>
+            <if test="custLevel != null  and custLevel != ''"> and CUST_LEVEL = #{custLevel}</if>
+            <if test="custDept != null  and custDept != ''"> and CUST_DEPT = #{custDept}</if>
+            <if test="custNotice != null  and custNotice != ''"> and CUST_NOTICE = #{custNotice}</if>
+            <if test="dataSourceNotice != null  and dataSourceNotice != ''"> and DATA_SOURCE_NOTICE = #{dataSourceNotice}</if>
+            <if test="status != null  and status != ''"> and STATUS = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectDefTCustinfoById" parameterType="Long" resultMap="DefTCustinfoResult">
+        <include refid="selectDefTCustinfoVo"/>
+        where ID = #{id}
+    </select>
+        
+    <insert id="insertDefTCustinfo" parameterType="DefTCustinfo" useGeneratedKeys="true" keyProperty="id">
+        insert into def_t_custinfo
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="custId != null and custId != ''">CUST_ID,</if>
+            <if test="custName != null and custName != ''">CUST_NAME,</if>
+            <if test="custLevel != null and custLevel != ''">CUST_LEVEL,</if>
+            <if test="custDept != null and custDept != ''">CUST_DEPT,</if>
+            <if test="custNotice != null">CUST_NOTICE,</if>
+            <if test="dataSourceNotice != null">DATA_SOURCE_NOTICE,</if>
+            <if test="status != null and status != ''">STATUS,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="custId != null and custId != ''">#{custId},</if>
+            <if test="custName != null and custName != ''">#{custName},</if>
+            <if test="custLevel != null and custLevel != ''">#{custLevel},</if>
+            <if test="custDept != null and custDept != ''">#{custDept},</if>
+            <if test="custNotice != null">#{custNotice},</if>
+            <if test="dataSourceNotice != null">#{dataSourceNotice},</if>
+            <if test="status != null and status != ''">#{status},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDefTCustinfo" parameterType="DefTCustinfo">
+        update def_t_custinfo
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="custId != null and custId != ''">CUST_ID = #{custId},</if>
+            <if test="custName != null and custName != ''">CUST_NAME = #{custName},</if>
+            <if test="custLevel != null and custLevel != ''">CUST_LEVEL = #{custLevel},</if>
+            <if test="custDept != null and custDept != ''">CUST_DEPT = #{custDept},</if>
+            <if test="custNotice != null">CUST_NOTICE = #{custNotice},</if>
+            <if test="dataSourceNotice != null">DATA_SOURCE_NOTICE = #{dataSourceNotice},</if>
+            <if test="status != null and status != ''">STATUS = #{status},</if>
+        </trim>
+        where ID = #{id}
+    </update>
+
+    <delete id="deleteDefTCustinfoById" parameterType="Long">
+        delete from def_t_custinfo where ID = #{id}
+    </delete>
+
+    <delete id="deleteDefTCustinfoByIds" parameterType="String">
+        delete from def_t_custinfo where ID in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

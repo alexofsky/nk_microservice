@@ -1,0 +1,4 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.whnk.system.api.factory.RemoteUserFallbackFactory,\
+  com.whnk.system.api.factory.RemoteLogFallbackFactory, \
+  com.whnk.system.api.factory.RemoteFileFallbackFactory

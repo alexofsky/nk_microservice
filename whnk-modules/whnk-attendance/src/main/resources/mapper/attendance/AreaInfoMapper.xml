@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.attendance.mapper.AreaInfoMapper">
+
+    <resultMap type="AreaInfo" id="AreaInfoResult">
+        <result property="areaId"    column="area_id"    />
+        <result property="areaName"    column="area_name"    />
+        <result property="areaManager"    column="area_manager"    />
+        <result property="parentId"    column="parent_id"    />
+        <result property="areaLevel"    column="area_level"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectAreaInfoVo">
+        select area_id, area_name, area_manager, parent_id, area_level, create_by, create_time, update_by, update_time from area_info
+    </sql>
+
+    <select id="selectAreaInfoList" parameterType="AreaInfo" resultMap="AreaInfoResult">
+        <include refid="selectAreaInfoVo"/>
+        <where>
+            <if test="areaName != null  and areaName != ''"> and area_name like concat('%', #{areaName}, '%')</if>
+            <if test="areaManager != null  and areaManager != ''"> and area_manager = #{areaManager}</if>
+            <if test="parentId != null  and parentId != ''"> and parent_id = #{parentId}</if>
+            <if test="areaLevel != null "> and area_level = #{areaLevel}</if>
+        </where>
+    </select>
+
+    <select id="selectAreaInfoByAreaId" parameterType="String" resultMap="AreaInfoResult">
+        <include refid="selectAreaInfoVo"/>
+        where area_id = #{areaId}
+    </select>
+
+    <insert id="insertAreaInfo" parameterType="AreaInfo">
+        insert into area_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="areaId != null">area_id,</if>
+            <if test="areaName != null and areaName != ''">area_name,</if>
+            <if test="areaManager != null">area_manager,</if>
+            <if test="parentId != null and parentId != ''">parent_id,</if>
+            <if test="areaLevel != null">area_level,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="areaId != null">#{areaId},</if>
+            <if test="areaName != null and areaName != ''">#{areaName},</if>
+            <if test="areaManager != null">#{areaManager},</if>
+            <if test="parentId != null and parentId != ''">#{parentId},</if>
+            <if test="areaLevel != null">#{areaLevel},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateAreaInfo" parameterType="AreaInfo">
+        update area_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="areaName != null and areaName != ''">area_name = #{areaName},</if>
+            <if test="areaManager != null">area_manager = #{areaManager},</if>
+            <if test="parentId != null and parentId != ''">parent_id = #{parentId},</if>
+            <if test="areaLevel != null">area_level = #{areaLevel},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where area_id = #{areaId}
+    </update>
+
+    <delete id="deleteAreaInfoByAreaId" parameterType="String">
+        delete from area_info where area_id = #{areaId}
+    </delete>
+
+    <delete id="deleteAreaInfoByAreaIds" parameterType="String">
+        delete from area_info where area_id in
+        <foreach item="areaId" collection="array" open="(" separator="," close=")">
+            #{areaId}
+        </foreach>
+    </delete>
+
+    <resultMap type="AreaInfoListVo" id="AreaInfoListVoResult">
+        <result property="areaId"    column="area_id"    />
+        <result property="areaName"    column="area_name"    />
+        <result property="areaManager"    column="area_manager"    />
+        <result property="parentId"    column="parent_id"    />
+        <result property="areaLevel"    column="area_level"    />
+        <result property="parentName"    column="parent_name"    />
+    </resultMap>
+
+    <resultMap type="AreaListVo" id="AreaListVoResult">
+        <result property="id"    column="area_id"    />
+        <result property="name"    column="area_name"    />
+    </resultMap>
+
+    <sql id="selectAreaInfoListVo">
+        select a.area_id, a.area_name, a.area_manager, a.parent_id, a.area_level, b.area_name parent_name from area_info a left join area_info b
+    </sql>
+
+    <select id="selectAreaInfoListVoList" parameterType="AreaInfoQueryVo" resultMap="AreaInfoListVoResult">
+        <include refid="selectAreaInfoListVo"/>
+        on a.parent_id = b.area_id
+        <where>
+            <if test="areaId != null and areaId != ''"> and a.area_id = #{areaId}</if>
+            <if test="areaName != null  and areaName != ''"> and a.area_name like concat('%', #{areaName}, '%')</if>
+            <if test="areaManager != null  and areaManager != ''"> and a.area_manager = #{areaManager}</if>
+        </where>
+    </select>
+
+    <select id="selectAreaInfoListVoByAreaId" parameterType="String" resultMap="AreaInfoListVoResult">
+        <include refid="selectAreaInfoListVo"/>
+        on a.parent_id = b.area_id
+        where a.area_id = #{areaId}
+    </select>
+
+    <select id="checkAreaId" parameterType="String" resultType="int">
+        select count(1) from area_info where area_id = #{areaId} limit 1
+    </select>
+
+    <select id="areaList" resultMap="AreaListVoResult">
+        select area_id, area_name from area_info
+    </select>
+</mapper>

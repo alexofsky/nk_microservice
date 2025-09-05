@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.model.mapper.DefTProcessInfoMapper">
+    
+    <resultMap type="com.whnk.model.domain.DefTProcessInfo" id="DefTProcessInfoResult">
+        <result property="id"    column="id"    />
+        <result property="processName"    column="process_name"    />
+        <result property="productId"    column="product_id"    />
+        <result property="workflowId"    column="workflow_id"    />
+    </resultMap>
+
+    <resultMap id="ProductWorkflowResult" type="com.whnk.model.domain.DefTProcessInfo">
+        <result property="id"    column="id"    />
+        <result property="processName"    column="process_name"    />
+        <result property="productId"    column="product_id"    />
+        <result property="workflowId"    column="workflow_id"    />
+        <result property="productName"    column="product_name"    />
+        <result property="workflowName"    column="workflow_name"    />
+    </resultMap>
+
+    <sql id="selectDefTProcessInfoVo">
+        select id, process_name, product_id, workflow_id from def_t_process_info
+    </sql>
+
+    <select id="selectDefTProcessInfoList" parameterType="DefTProcessInfo" resultMap="DefTProcessInfoResult">
+        <include refid="selectDefTProcessInfoVo"/>
+        <where>  
+            <if test="processName != null  and processName != ''"> and process_name like concat('%', #{processName}, '%')</if>
+            <if test="productId != null "> and product_id = #{productId}</if>
+            <if test="workflowId != null "> and workflow_id = #{workflowId}</if>
+        </where>
+    </select>
+    
+    <select id="selectDefTProcessInfoById" parameterType="Long" resultMap="DefTProcessInfoResult">
+        <include refid="selectDefTProcessInfoVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertDefTProcessInfo" parameterType="DefTProcessInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into def_t_process_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="processName != null and processName != ''">process_name,</if>
+            <if test="productId != null">product_id,</if>
+            <if test="workflowId != null">workflow_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="processName != null and processName != ''">#{processName},</if>
+            <if test="productId != null">#{productId},</if>
+            <if test="workflowId != null">#{workflowId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDefTProcessInfo" parameterType="DefTProcessInfo">
+        update def_t_process_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="processName != null and processName != ''">process_name = #{processName},</if>
+            <if test="productId != null">product_id = #{productId},</if>
+            <if test="workflowId != null">workflow_id = #{workflowId},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDefTProcessInfoById" parameterType="Long">
+        delete from def_t_process_info where id = #{id}
+    </delete>
+
+    <delete id="deleteDefTProcessInfoByIds" parameterType="String">
+        delete from def_t_process_info where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id = "selectProductWorkflowList" parameterType="DefTProcessInfo" resultMap="ProductWorkflowResult">
+        select a.id, a.process_name, a.product_id, a.workflow_id, b.product_name, c.workflow_name
+        from def_t_process_info a
+        left join def_t_product_info b on a.product_id = b.id
+        left join def_t_workflow c on a.workflow_id = c.id
+        <where>
+            <if test="processName != null  and processName != ''"> and a.process_name like concat('%', #{processName}, '%')</if>
+            <if test="productId != null "> and a.product_id = #{productId}</if>
+            <if test="workflowId != null "> and a.workflow_id = #{workflowId}</if>
+        </where>
+    </select>
+</mapper>

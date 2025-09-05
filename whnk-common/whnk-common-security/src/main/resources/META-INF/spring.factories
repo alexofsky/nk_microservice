@@ -1,0 +1,5 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.whnk.common.security.service.TokenService,\
+  com.whnk.common.security.aspect.PreAuthorizeAspect,\
+  com.whnk.common.security.aspect.InnerAuthAspect,\
+  com.whnk.common.security.handler.GlobalExceptionHandler

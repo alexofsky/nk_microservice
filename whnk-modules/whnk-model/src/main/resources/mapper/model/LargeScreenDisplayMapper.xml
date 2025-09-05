@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.model.mapper.DatIndexInfoMapper">
+
+    <resultMap type="DatIndexInfoStatus" id="DatIndexInfoResult">
+        <result property="timeString"    column="timestring" />
+        <result property="indexName"    column="index_name" />
+        <result property="indexValue"    column="index_value"/>
+        <result property="brName"    column="br_name" />
+    </resultMap>
+
+    <!--按照时间统计交易笔数   最近10天的-->
+    <select id="accountsOpenedCount"  resultMap="DatIndexInfoResult">
+        select timestring,'交易笔数' index_name, sum(index_value) index_value from  dat_t_index_info   where  index_code ='in_002'  and  date_sub(curdate(), interval 10 day) &lt;= timestring  group by timestring order by  timestring ;
+    </select>
+
+    <!--按机构和时间(昨天)统计交易金额-->
+    <select id="transactionAmountCount"  resultMap="DatIndexInfoResult">
+        select br_name, '交易金额' index_name, sum(index_value) index_value  from  dat_t_index_info   where index_code ='in_001' and to_days(now()) - to_days(timestring) &lt;= 1  group by  br_name,timestring  order by br_name, timestring;
+    </select>
+
+    <!--按机构和时间(昨天)统计贷款余额-->
+    <select id="loanBalanceCount"  resultMap="DatIndexInfoResult">
+        select br_name, '贷款余额' index_name, sum(index_value) index_value  from  dat_t_index_info   where index_code ='in_003' and to_days(now()) - to_days(timestring) &lt;= 1  group by  br_name,timestring  order by br_name, timestring;
+    </select>
+
+    <!--统计当月开户数，交易金额，贷款余额-->
+    <select id="sameMonthCount"  resultMap="DatIndexInfoResult">
+        select  index_name, sum(index_value)  index_value  from  dat_t_index_info  where index_code in('in_001','in_002','in_003') and date_format(timestring,'%y%m') = date_format(curdate() ,'%y%m')  group by index_name;
+    </select>
+
+    <!--当月交易金额按机构排行top10-->
+    <select id="amountMonthCount"  resultMap="DatIndexInfoResult">
+         select  br_name, sum(index_value) index_value   from  dat_t_index_info  where  index_code ='in_001' and date_format(timestring,'%y%m') = date_format(curdate() ,'%y%m')  group by  br_name  order  by  index_value  desc  limit 10
+    </select>
+
+    <!--分指标统计-->
+    <select id="selectIndexCodes" parameterType="String" resultMap="DatIndexInfoResult">
+        select  index_name, sum(index_value) index_value  from dat_t_index_info where index_code in
+        <foreach item="indexCode" collection="array" open="(" separator="," close=")">
+            #{indexCode}
+        </foreach>
+        group by index_name
+    </select>
+
+</mapper>

@@ -1,0 +1,4 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.whnk.common.datascope.aspect.DataScopeAspect
+
+  

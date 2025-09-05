@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whnk.attendance.mapper.SocialInsuranceInfoMapper">
+
+    <resultMap type="SocialInsuranceInfo" id="SocialInsuranceInfoResult">
+        <result property="socialInsId"    column="social_ins_id"    />
+        <result property="socialInsNum"    column="social_ins_num"    />
+        <result property="socialInsBase"    column="social_ins_base"    />
+        <result property="socialInsRatio"    column="social_ins_ratio"    />
+        <result property="housingFundBase"    column="housing_fund_base"    />
+        <result property="housingFundRatio"    column="housing_fund_ratio"    />
+        <result property="serviceCharge"    column="service_charge"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectSocialInsuranceInfoVo">
+        select social_ins_id, social_ins_num, social_ins_base, social_ins_ratio, housing_fund_base, housing_fund_ratio, service_charge, create_by, create_time, update_by, update_time from social_insurance_info
+    </sql>
+
+    <select id="selectSocialInsuranceInfoList" parameterType="SocialInsuranceInfo" resultMap="SocialInsuranceInfoResult">
+        <include refid="selectSocialInsuranceInfoVo"/>
+        <where>
+            <if test="socialInsNum != null  and socialInsNum != ''"> and social_ins_num = #{socialInsNum}</if>
+            <if test="socialInsBase != null "> and social_ins_base = #{socialInsBase}</if>
+            <if test="socialInsRatio != null "> and social_ins_ratio = #{socialInsRatio}</if>
+            <if test="housingFundBase != null "> and housing_fund_base = #{housingFundBase}</if>
+            <if test="housingFundRatio != null "> and housing_fund_ratio = #{housingFundRatio}</if>
+            <if test="serviceCharge != null "> and service_charge = #{serviceCharge}</if>
+        </where>
+    </select>
+
+    <select id="selectSocialInsuranceInfoBySocialInsId" parameterType="Long" resultMap="SocialInsuranceInfoResult">
+        <include refid="selectSocialInsuranceInfoVo"/>
+        where social_ins_id = #{socialInsId}
+    </select>
+
+    <insert id="insertSocialInsuranceInfo" parameterType="SocialInsuranceInfo" useGeneratedKeys="true" keyProperty="socialInsId">
+        insert into social_insurance_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="socialInsNum != null and socialInsNum != ''">social_ins_num,</if>
+            <if test="socialInsBase != null">social_ins_base,</if>
+            <if test="socialInsRatio != null">social_ins_ratio,</if>
+            <if test="housingFundBase != null">housing_fund_base,</if>
+            <if test="housingFundRatio != null">housing_fund_ratio,</if>
+            <if test="serviceCharge != null">service_charge,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="socialInsNum != null and socialInsNum != ''">#{socialInsNum},</if>
+            <if test="socialInsBase != null">#{socialInsBase},</if>
+            <if test="socialInsRatio != null">#{socialInsRatio},</if>
+            <if test="housingFundBase != null">#{housingFundBase},</if>
+            <if test="housingFundRatio != null">#{housingFundRatio},</if>
+            <if test="serviceCharge != null">#{serviceCharge},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSocialInsuranceInfo" parameterType="SocialInsuranceInfo">
+        update social_insurance_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="socialInsNum != null and socialInsNum != ''">social_ins_num = #{socialInsNum},</if>
+            <if test="socialInsBase != null">social_ins_base = #{socialInsBase},</if>
+            <if test="socialInsRatio != null">social_ins_ratio = #{socialInsRatio},</if>
+            <if test="housingFundBase != null">housing_fund_base = #{housingFundBase},</if>
+            <if test="housingFundRatio != null">housing_fund_ratio = #{housingFundRatio},</if>
+            <if test="serviceCharge != null">service_charge = #{serviceCharge},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where social_ins_id = #{socialInsId}
+    </update>
+
+    <delete id="deleteSocialInsuranceInfoBySocialInsId" parameterType="Long">
+        delete from social_insurance_info where social_ins_id = #{socialInsId}
+    </delete>
+
+    <delete id="deleteSocialInsuranceInfoBySocialInsIds" parameterType="String">
+        delete from social_insurance_info where social_ins_id in
+        <foreach item="socialInsId" collection="array" open="(" separator="," close=")">
+            #{socialInsId}
+        </foreach>
+    </delete>
+
+    <resultMap type="SocialInsuranceInfoListVo" id="SocialInsuranceInfoListVoResult">
+        <result property="socialInsId"    column="social_ins_id"    />
+        <result property="socialInsNum"    column="social_ins_num"    />
+        <result property="socialInsBase"    column="social_ins_base"    />
+        <result property="socialInsRatio"    column="social_ins_ratio"    />
+        <result property="housingFundBase"    column="housing_fund_base"    />
+        <result property="housingFundRatio"    column="housing_fund_ratio"    />
+        <result property="serviceCharge"    column="service_charge"    />
+    </resultMap>
+
+    <resultMap type="SocialInsuranceListVo" id="SocialInsuranceListVoResult">
+        <result property="id"    column="social_ins_id"    />
+        <result property="name"    column="social_ins_num"    />
+    </resultMap>
+
+    <sql id="selectSocialInsuranceInfoListVo">
+        select social_ins_id, social_ins_num, social_ins_base, social_ins_ratio, housing_fund_base, housing_fund_ratio, service_charge from social_insurance_info
+    </sql>
+
+    <select id="selectSocialInsuranceInfoListVoList" parameterType="SocialInsuranceInfoQueryVo" resultMap="SocialInsuranceInfoListVoResult">
+        <include refid="selectSocialInsuranceInfoListVo"/>
+        <where>  
+            <if test="socialInsNum != null  and socialInsNum != ''"> and social_ins_num = #{socialInsNum}</if>
+        </where>
+    </select>
+    
+    <select id="selectSocialInsuranceInfoListVoBySocialInsId" parameterType="Long" resultMap="SocialInsuranceInfoListVoResult">
+        <include refid="selectSocialInsuranceInfoListVo"/>
+        where social_ins_id = #{socialInsId}
+    </select>
+
+    <select id="selectSocialInsuranceInfoListVoBySocialInsNum" parameterType="String" resultMap="SocialInsuranceInfoListVoResult">
+        <include refid="selectSocialInsuranceInfoListVo"/>
+        where social_ins_num = #{socialInsNum}
+    </select>
+
+    <select id="checkSocialInsNum" parameterType="String" resultMap="SocialInsuranceInfoListVoResult">
+        select social_ins_id, social_ins_num from social_insurance_info where social_ins_num = #{socialInsNum} limit 1
+    </select>
+
+    <select id="socialInsuranceList" resultMap="SocialInsuranceListVoResult">
+        select social_ins_id, social_ins_num from social_insurance_info
+    </select>
+</mapper>
